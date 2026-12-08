@@ -322,6 +322,11 @@
             <div id="program-days-container" class="space-y-4">
                 <!-- Injecté dynamiquement -->
             </div>
+
+            <!-- Bouton Nouvelle Séance -->
+            <button onclick="createNewWorkoutDay()" class="w-full py-3.5 rounded-2xl bg-zinc-900 hover:bg-zinc-850 border border-dashed border-emerald-500/40 text-emerald-400 text-xs font-extrabold flex items-center justify-center gap-2 active:scale-[0.99] transition">
+                <i data-lucide="plus-circle" class="w-4 h-4"></i> + Nouvelle séance
+            </button>
         </section>
 
         <!-- =====================================================================
@@ -559,6 +564,109 @@
         </div>
     </div>
 
+    <!-- 5. Modale Éditeur Complet de Séance -->
+    <div id="workout-editor-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="bg-zinc-900 border border-zinc-800 w-full max-w-lg rounded-t-3xl sm:rounded-3xl p-4 sm:p-5 max-h-[92vh] flex flex-col">
+            <!-- En-tête de la modale -->
+            <div class="flex items-center justify-between pb-3 border-b border-zinc-800 shrink-0">
+                <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center">
+                        <i data-lucide="pencil" class="w-4 h-4"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-base font-extrabold text-white">Éditer la séance</h3>
+                        <p class="text-[11px] text-zinc-400">Personnalise le nom, l'ordre, les séries et charges</p>
+                    </div>
+                </div>
+                <button onclick="closeModal('workout-editor-modal')" class="p-2 rounded-xl bg-zinc-800 text-zinc-400 hover:text-white">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Contenu défilable -->
+            <div class="flex-1 overflow-y-auto py-3.5 space-y-4 pr-0.5">
+                <!-- Nom et focus de la séance -->
+                <div class="space-y-2.5 bg-zinc-950 border border-zinc-800/80 rounded-2xl p-3">
+                    <div>
+                        <label class="block text-[11px] font-bold text-zinc-400 mb-1">Nom de la séance</label>
+                        <input type="text" id="editor-day-name" placeholder="Ex: Push A • Pectoraux & Épaules" class="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-3 py-2 text-sm font-bold text-white focus:outline-none focus:border-emerald-500">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-zinc-400 mb-1">Sous-titre / Focus musculaire</label>
+                        <input type="text" id="editor-day-focus" placeholder="Ex: Pecs, Épaules, Triceps" class="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-zinc-200 focus:outline-none focus:border-emerald-500">
+                    </div>
+                </div>
+
+                <!-- Liste des exercices éditables -->
+                <div class="space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-extrabold text-white">Exercices de la séance</span>
+                        <span id="editor-ex-count" class="text-[11px] text-zinc-400">0 exercice</span>
+                    </div>
+                    <div id="editor-exercises-list" class="space-y-2.5">
+                        <!-- Injecté dynamiquement -->
+                    </div>
+                </div>
+
+                <!-- Panneau d'ajout d'exercice (Bibliothèque ou Personnalisé) -->
+                <div class="bg-zinc-950 border border-zinc-800 rounded-2xl p-3 space-y-3">
+                    <div class="text-xs font-extrabold text-emerald-400 flex items-center gap-1.5">
+                        <i data-lucide="plus-circle" class="w-4 h-4"></i> Ajouter un exercice à la séance
+                    </div>
+
+                    <!-- Saisie libre personnalisée -->
+                    <div class="space-y-2 pb-2.5 border-b border-zinc-800/80">
+                        <label class="block text-[11px] font-semibold text-zinc-400">Créer un exercice personnalisé</label>
+                        <div class="flex gap-1.5">
+                            <input type="text" id="editor-custom-ex-name" placeholder="Nom (ex: Hip Thrust Machine)" class="flex-1 min-w-0 bg-zinc-900 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-500">
+                            <select id="editor-custom-ex-muscle" class="bg-zinc-900 border border-zinc-800 rounded-xl px-2 py-2 text-xs font-semibold text-zinc-300 focus:outline-none focus:border-emerald-500">
+                                <option value="Pectoraux">Pecs</option>
+                                <option value="Dos">Dos</option>
+                                <option value="Jambes">Jambes</option>
+                                <option value="Épaules">Épaules</option>
+                                <option value="Bras">Bras</option>
+                                <option value="Abdos">Abdos</option>
+                            </select>
+                            <button type="button" onclick="addCustomExerciseInEditor()" class="px-3 py-2 rounded-xl bg-emerald-500 text-zinc-950 text-xs font-extrabold active:scale-95 transition shrink-0">
+                                Ajouter
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Choix depuis la bibliothèque avec filtre -->
+                    <div class="space-y-2">
+                        <label class="block text-[11px] font-semibold text-zinc-400">Ou choisir dans la bibliothèque</label>
+                        <div class="flex gap-1.5">
+                            <input type="text" id="editor-lib-search" oninput="renderEditorLibraryPicker()" placeholder="Rechercher..." class="flex-1 bg-zinc-900 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-500">
+                            <select id="editor-lib-muscle" onchange="renderEditorLibraryPicker()" class="bg-zinc-900 border border-zinc-800 rounded-xl px-2.5 py-2 text-xs font-semibold text-zinc-300 focus:outline-none focus:border-emerald-500">
+                                <option value="ALL">Tous muscles</option>
+                                <option value="Pectoraux">Pectoraux</option>
+                                <option value="Dos">Dos</option>
+                                <option value="Jambes">Jambes</option>
+                                <option value="Épaules">Épaules</option>
+                                <option value="Bras">Bras</option>
+                                <option value="Abdos">Abdos</option>
+                            </select>
+                        </div>
+                        <div id="editor-lib-picker-list" class="max-h-40 overflow-y-auto space-y-1.5 pr-1">
+                            <!-- Liste filtrée -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pied de modale : Supprimer / Enregistrer -->
+            <div class="pt-3 border-t border-zinc-800 flex items-center justify-between gap-2 shrink-0">
+                <button type="button" id="btn-delete-workout-day" onclick="deleteWorkoutDayFromEditor()" class="px-3.5 py-3 rounded-2xl bg-red-500/10 border border-red-500/25 text-red-400 text-xs font-bold flex items-center gap-1.5 active:scale-95 transition">
+                    <i data-lucide="trash-2" class="w-4 h-4"></i> Supprimer
+                </button>
+                <button type="button" onclick="saveWorkoutEditor()" class="flex-1 py-3 px-4 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-extrabold text-xs flex items-center justify-center gap-1.5 shadow-lg shadow-emerald-500/20 active:scale-95 transition">
+                    <i data-lucide="check" class="w-4 h-4 stroke-[2.5]"></i> Enregistrer les modifications
+                </button>
+            </div>
+        </div>
+    </div>
+
     <!-- ==================== LOGIQUE JAVASCRIPT COMPLÈTE ==================== -->
     <script>
         /**
@@ -716,7 +824,8 @@
             nextDayIndex: 0,               // Index du prochain jour à exécuter
             activeWorkout: null,           // Séance en cours (ou null)
             history: [],                   // Historique des séances terminées
-            exerciseLogs: {}               // Dernières perfs par exerciseId : { weight, reps, date, history: [] }
+            exerciseLogs: {},              // Dernières perfs par exerciseId : { weight, reps, date, history: [] }
+            customExercises: []            // Exercices personnalisés créés par l'utilisateur
         };
 
         // Variables de session (non persistées ou gérées en direct)
@@ -724,6 +833,7 @@
         let libMuscleFilter = 'ALL';
         let libEquipFilter = 'ALL';
         let swapContext = null; // { mode: 'program' | 'active', dayIdx, exIdx }
+        let editorState = null; // { dayIdx, name, focus, exercises: [] }
         let workoutTimerInterval = null;
         let restTimerInterval = null;
         let restSecondsRemaining = 0;
@@ -737,474 +847,13 @@
          */
         document.addEventListener('DOMContentLoaded', () => {
             loadState();
+            if (!Array.isArray(appState.customExercises)) {
+                appState.customExercises = [];
+            }
             
             // Si aucun programme n'existe encore (premier lancement), on génère un programme par défaut
             if (!appState.program) {
-                appState.program = buildSmartProgram(appState.profile);
-                saveState();
-            }
-
-            initGeneratorUI();
-            renderAll();
-            lucide.createIcons();
-
-            // Reprendre le chrono si une séance était déjà en cours avant fermeture
-            if (appState.activeWorkout) {
-                startActiveWorkoutClock();
-                document.getElementById('nav-workout-dot').classList.remove('hidden');
-            }
-        });
-
-        /**
-         * PERSISTANCE LOCALE (localStorage)
-         */
-        function saveState() {
-            try {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
-            } catch (e) {
-                console.error('Erreur de sauvegarde locale:', e);
-                showToast('Erreur de stockage local (mémoire pleine)', 'error');
-            }
-        }
-
-        function loadState() {
-            try {
-                const raw = localStorage.getItem(STORAGE_KEY);
-                if (raw) {
-                    const parsed = JSON.parse(raw);
-                    appState = { ...appState, ...parsed };
-                }
-            } catch (e) {
-                console.error('Erreur de lecture locale:', e);
-            }
-        }
-
-        /**
-         * ALGORITHME DE GÉNÉRATION DE PROGRAMME INTELLIGENT (LOCAL)
-         */
-        function buildSmartProgram(profile) {
-            const { goal, equipment, level, daysPerWeek } = profile;
-
-            // Paramètres selon objectif
-            const goalParams = {
-                hypertrophy: { sets: level === 'beginner' ? 3 : 4, reps: '8-12', rest: 90, label: 'Hypertrophie / Masse' },
-                fatloss:     { sets: 3, reps: '12-15', rest: 60, label: 'Sèche & Métabolique' },
-                strength:    { sets: level === 'beginner' ? 4 : 5, reps: '4-6', rest: 150, label: 'Force Pure' },
-                fitness:     { sets: 3, reps: '10-15', rest: 75, label: 'Remise en Forme' }
-            }[goal];
-
-            // Filtrer la base d'exercices selon le matériel disponible
-            const availableExercises = EXERCISE_DB.filter(ex => {
-                if (equipment === 'gym') return true; // En salle, tout est dispo
-                if (equipment === 'dumbbells') return ex.equip === 'dumbbells' || ex.equip === 'bodyweight';
-                return ex.equip === 'bodyweight';
-            });
-
-            // Helper pour sélectionner les meilleurs exercices d'un groupe musculaire sans doublon
-            const pickExercises = (muscle, count, usedIds = new Set()) => {
-                const candidates = availableExercises.filter(e => e.muscle === muscle && !usedIds.has(e.id));
-                // Prioriser les mouvements polyarticulaires en premier
-                candidates.sort((a, b) => (b.compound ? 1 : 0) - (a.compound ? 1 : 0));
-                const picked = candidates.slice(0, count);
-                picked.forEach(p => usedIds.add(p.id));
-                return picked.map(ex => ({
-                    exerciseId: ex.id,
-                    sets: ex.muscle === 'Abdos' ? 3 : goalParams.sets,
-                    reps: ex.muscle === 'Abdos' ? '15-30' : goalParams.reps,
-                    rest: ex.muscle === 'Abdos' ? 45 : (ex.compound ? goalParams.rest : Math.max(45, goalParams.rest - 30))
-                }));
-            };
-
-            const days = parseInt(daysPerWeek, 10);
-            let splitName = '';
-            let schedule = [];
-
-            if (days <= 3) {
-                splitName = `Full Body (${days}j / sem)`;
-                for (let d = 1; d <= days; d++) {
-                    const used = new Set();
-                    // Variation légère entre les séances A, B, C
-                    const rotatedPick = (muscle, count) => {
-                        const all = availableExercises.filter(e => e.muscle === muscle);
-                        all.sort((a, b) => (b.compound ? 1 : 0) - (a.compound ? 1 : 0));
-                        const shifted = [...all.slice((d - 1) % all.length), ...all.slice(0, (d - 1) % all.length)];
-                        return shifted.slice(0, count).map(ex => ({
-                            exerciseId: ex.id,
-                            sets: ex.muscle === 'Abdos' ? 3 : goalParams.sets,
-                            reps: ex.muscle === 'Abdos' ? '15-30' : goalParams.reps,
-                            rest: ex.compound ? goalParams.rest : Math.max(45, goalParams.rest - 30)
-                        }));
-                    };
-
-                    schedule.push({
-                        id: `day_${d}`,
-                        name: `Séance ${String.fromCharCode(64 + d)} • Full Body`,
-                        focus: 'Corps entier',
-                        exercises: [
-                            ...rotatedPick('Jambes', level === 'beginner' ? 1 : 2),
-                            ...rotatedPick('Pectoraux', 1),
-                            ...rotatedPick('Dos', 1),
-                            ...rotatedPick('Épaules', 1),
-                            ...(level !== 'beginner' ? rotatedPick('Bras', 1) : []),
-                            ...rotatedPick('Abdos', 1)
-                        ]
-                    });
-                }
-            } else if (days === 4) {
-                splitName = 'Upper / Lower (4j / sem)';
-                const templates = [
-                    { name: 'Jour 1 • Upper A (Haut du corps)', focus: 'Pecs, Dos, Épaules, Bras', muscles: [['Pectoraux', 2], ['Dos', 2], ['Épaules', 1], ['Bras', 1]] },
-                    { name: 'Jour 2 • Lower A (Bas du corps)', focus: 'Quadriceps, Ischios, Mollets, Abdos', muscles: [['Jambes', 4], ['Abdos', 2]] },
-                    { name: 'Jour 3 • Upper B (Haut du corps)', focus: 'Dos, Pecs, Épaules, Bras', muscles: [['Dos', 2], ['Pectoraux', 2], ['Épaules', 1], ['Bras', 2]] },
-                    { name: 'Jour 4 • Lower B (Bas du corps)', focus: 'Chaîne postérieure, Cuisses, Abdos', muscles: [['Jambes', 4], ['Abdos', 2]] }
-                ];
-                templates.forEach((tpl, idx) => {
-                    let exs = [];
-                    tpl.muscles.forEach(([m, cnt]) => {
-                        const all = availableExercises.filter(e => e.muscle === m);
-                        const offset = idx >= 2 ? 1 : 0;
-                        const rotated = [...all.slice(offset % all.length), ...all.slice(0, offset % all.length)];
-                        rotated.slice(0, cnt).forEach(ex => {
-                            exs.push({
-                                exerciseId: ex.id,
-                                sets: ex.muscle === 'Abdos' ? 3 : goalParams.sets,
-                                reps: ex.muscle === 'Abdos' ? '15-30' : goalParams.reps,
-                                rest: ex.compound ? goalParams.rest : Math.max(45, goalParams.rest - 30)
-                            });
-                        });
-                    });
-                    schedule.push({ id: `day_${idx + 1}`, name: tpl.name, focus: tpl.focus, exercises: exs });
-                });
-            } else {
-                // 5 ou 6 jours : Push / Pull / Legs
-                splitName = days === 5 ? 'PPL + Upper/Lower (5j / sem)' : 'Push / Pull / Legs (6j / sem)';
-                const pplTemplates = [
-                    { name: 'Push A • Poussée', focus: 'Pectoraux, Épaules, Triceps', muscles: [['Pectoraux', 3], ['Épaules', 2], ['Bras', 1]] },
-                    { name: 'Pull A • Tirage', focus: 'Dos, Arrière d’épaule, Biceps', muscles: [['Dos', 3], ['Épaules', 1], ['Bras', 2]] },
-                    { name: 'Legs A • Jambes & Abdos', focus: 'Quadriceps, Ischios, Mollets, Abdos', muscles: [['Jambes', 4], ['Abdos', 2]] },
-                    { name: 'Push B • Poussée', focus: 'Épaules, Pectoraux, Triceps', muscles: [['Épaules', 2], ['Pectoraux', 2], ['Bras', 2]] },
-                    { name: 'Pull B • Tirage', focus: 'Dos, Biceps, Abdos', muscles: [['Dos', 3], ['Bras', 2], ['Abdos', 1]] },
-                    { name: 'Legs B • Jambes', focus: 'Chaîne postérieure, Cuisses, Abdos', muscles: [['Jambes', 4], ['Abdos', 2]] }
-                ].slice(0, days);
-
-                pplTemplates.forEach((tpl, idx) => {
-                    let exs = [];
-                    tpl.muscles.forEach(([m, cnt]) => {
-                        let all = availableExercises.filter(e => e.muscle === m);
-                        // Filtrage intelligent pour Bras selon Push (Triceps) ou Pull (Biceps)
-                        if (m === 'Bras') {
-                            if (tpl.name.includes('Push')) {
-                                const tri = all.filter(e => e.id.includes('triceps') || e.id.includes('diamond'));
-                                if (tri.length) all = tri;
-                            } else if (tpl.name.includes('Pull')) {
-                                const bi = all.filter(e => e.id.includes('curl'));
-                                if (bi.length) all = bi;
-                            }
-                        }
-                        const offset = idx >= 3 ? 1 : 0;
-                        const rotated = [...all.slice(offset % all.length), ...all.slice(0, offset % all.length)];
-                        rotated.slice(0, cnt).forEach(ex => {
-                            exs.push({
-                                exerciseId: ex.id,
-                                sets: ex.muscle === 'Abdos' ? 3 : goalParams.sets,
-                                reps: ex.muscle === 'Abdos' ? '15-30' : goalParams.reps,
-                                rest: ex.compound ? goalParams.rest : Math.max(45, goalParams.rest - 30)
-                            });
-                        });
-                    });
-                    schedule.push({ id: `day_${idx + 1}`, name: tpl.name, focus: tpl.focus, exercises: exs });
-                });
-            }
-
-            return {
-                splitName,
-                goalLabel: goalParams.label,
-                createdAt: new Date().toISOString(),
-                days: schedule
-            };
-        }
-
-        /**
-         * GESTION DE L'INTERFACE DU GÉNÉRATEUR
-         */
-        function initGeneratorUI() {
-            // Sélection par défaut des boutons selon appState.profile
-            const updateOptButtons = (containerId, currentVal) => {
-                const btns = document.querySelectorAll(`#${containerId} .gen-opt-btn`);
-                btns.forEach(btn => {
-                    if (btn.dataset.val === currentVal) {
-                        btn.className = 'gen-opt-btn p-2.5 rounded-xl border text-left text-xs font-bold transition bg-emerald-500/15 border-emerald-500 text-emerald-300';
-                    } else {
-                        btn.className = 'gen-opt-btn p-2.5 rounded-xl border text-left text-xs font-bold transition bg-zinc-950 border-zinc-800 text-zinc-400 hover:border-zinc-700';
-                    }
-                    btn.onclick = () => {
-                        if (containerId === 'gen-goal-options') appState.profile.goal = btn.dataset.val;
-                        if (containerId === 'gen-equip-options') appState.profile.equipment = btn.dataset.val;
-                        updateOptButtons(containerId, btn.dataset.val);
-                    };
-                });
-            };
-
-            updateOptButtons('gen-goal-options', appState.profile.goal);
-            updateOptButtons('gen-equip-options', appState.profile.equipment);
-            document.getElementById('gen-level').value = appState.profile.level;
-            document.getElementById('gen-days').value = appState.profile.daysPerWeek;
-        }
-
-        function toggleGeneratorPanel() {
-            const panel = document.getElementById('ai-generator-panel');
-            panel.classList.toggle('hidden');
-        }
-
-        function generateProgramFromUI() {
-            appState.profile.level = document.getElementById('gen-level').value;
-            appState.profile.daysPerWeek = parseInt(document.getElementById('gen-days').value, 10);
-            appState.program = buildSmartProgram(appState.profile);
-            appState.nextDayIndex = 0;
-            saveState();
-            toggleGeneratorPanel();
-            renderAll();
-            showToast('Nouveau programme généré par l’IA locale !', 'success');
-        }
-
-        /**
-         * RENDU GLOBAL & NAVIGATION PAR ONGLETS
-         */
-        function switchTab(tabName) {
-            currentTab = tabName;
-            const tabs = ['dashboard', 'program', 'workout', 'exercises'];
-            tabs.forEach(t => {
-                document.getElementById(`view-${t}`).classList.toggle('hidden', t !== tabName);
-                const navBtn = document.getElementById(`nav-${t}`);
-                if (t === tabName) {
-                    navBtn.classList.remove('text-zinc-400');
-                    navBtn.classList.add('text-emerald-400');
-                } else {
-                    navBtn.classList.remove('text-emerald-400');
-                    navBtn.classList.add('text-zinc-400');
-                }
-            });
-
-            if (tabName === 'dashboard') {
-                renderDashboard();
-            } else if (tabName === 'program') {
-                renderProgram();
-            } else if (tabName === 'workout') {
-                renderWorkoutView();
-            } else if (tabName === 'exercises') {
-                renderExerciseLibrary();
-            }
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
-        function renderAll() {
-            renderDashboard();
-            renderProgram();
-            renderWorkoutView();
-            renderExerciseLibrary();
-            lucide.createIcons();
-        }
-
-        /**
-         * RENDU ONGLET 1 : TABLEAU DE BORD & STATISTIQUES
-         */
-        function renderDashboard() {
-            const prog = appState.program;
-            const nextDay = prog.days[appState.nextDayIndex % prog.days.length];
-
-            document.getElementById('dash-next-workout-title').textContent = appState.activeWorkout 
-                ? `En cours : ${appState.activeWorkout.name}` 
-                : nextDay.name;
-            document.getElementById('dash-next-workout-meta').textContent = `${prog.splitName} • ${nextDay.exercises.length} exercices`;
-
-            // Calcul des KPIs
-            const totalWorkouts = appState.history.length;
-            const totalVolumeKg = appState.history.reduce((sum, w) => sum + (w.totalVolume || 0), 0);
-            const volumeTonnes = (totalVolumeKg / 1000).toFixed(1);
-            const streakWeeks = calculateStreakWeeks();
-
-            document.getElementById('stat-total-workouts').textContent = totalWorkouts;
-            document.getElementById('stat-total-volume').innerHTML = `${volumeTonnes}<span class="text-xs font-bold text-zinc-400 ml-0.5">t</span>`;
-            document.getElementById('stat-streak').innerHTML = `${streakWeeks}<span class="text-xs font-bold text-zinc-400 ml-0.5">sem</span>`;
-
-            // Liste historique
-            const historyList = document.getElementById('workout-history-list');
-            document.getElementById('history-count-badge').textContent = `${totalWorkouts} séance${totalWorkouts > 1 ? 's' : ''}`;
-
-            if (totalWorkouts === 0) {
-                historyList.innerHTML = `
-                    <div class="bg-zinc-900/50 border border-zinc-800/60 rounded-2xl p-5 text-center">
-                        <p class="text-xs text-zinc-400">Aucune séance enregistrée pour le moment.</p>
-                        <p class="text-[11px] text-zinc-500 mt-1">Termine ta première séance pour débloquer tes courbes de progression !</p>
-                    </div>
-                `;
-            } else {
-                historyList.innerHTML = appState.history.slice().reverse().slice(0, 10).map(item => {
-                    const dateStr = new Date(item.date).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' });
-                    return `
-                        <div class="bg-zinc-900/90 border border-zinc-800/80 rounded-2xl p-3.5 flex items-center justify-between">
-                            <div>
-                                <div class="text-xs font-bold text-white">${item.name}</div>
-                                <div class="text-[11px] text-zinc-400 mt-0.5">${dateStr} • ${item.durationMin} min • ${item.completedSets} séries</div>
-                            </div>
-                            <div class="text-right">
-                                <div class="text-xs font-extrabold text-emerald-400">${Math.round(item.totalVolume)} kg</div>
-                                <div class="text-[10px] text-zinc-500">volume</div>
-                            </div>
-                        </div>
-                    `;
-                }).join('');
-            }
-
-            // Mise à jour sélecteur graphique
-            populateChartExerciseSelect();
-            updateProgressChart();
-            updateMuscleChart();
-            lucide.createIcons();
-        }
-
-        function calculateStreakWeeks() {
-            if (appState.history.length === 0) return 0;
-            // Nombre de semaines distinctes actives récentes
-            const weeks = new Set(appState.history.map(h => {
-                const d = new Date(h.date);
-                const onejan = new Date(d.getFullYear(), 0, 1);
-                return `${d.getFullYear()}-${Math.ceil((((d - onejan) / 86400000) + onejan.getDay() + 1) / 7)}`;
-            }));
-            return weeks.size;
-        }
-
-        function populateChartExerciseSelect() {
-            const select = document.getElementById('chart-exercise-select');
-            const currentVal = select.value;
-            // Exercices présents dans le programme ou ayant des logs
-            const ids = new Set();
-            Object.keys(appState.exerciseLogs).forEach(id => ids.add(id));
-            appState.program.days.forEach(d => d.exercises.forEach(e => ids.add(e.exerciseId)));
-
-            select.innerHTML = Array.from(ids).map(id => {
-                const ex = getExerciseById(id);
-                return ex ? `<option value="${id}">${ex.name}</option>` : '';
-            }).join('');
-
-            if (currentVal && ids.has(currentVal)) {
-                select.value = currentVal;
-            }
-        }
-
-        function updateProgressChart() {
-            const ctx = document.getElementById('progressChart').getContext('2d');
-            const exId = document.getElementById('chart-exercise-select').value;
-            const log = appState.exerciseLogs[exId];
-
-            let labels = ['Séance 1', 'Séance 2', 'Séance 3'];
-            let data = [0, 0, 0];
-            let isPlaceholder = true;
-
-            if (log && log.history && log.history.length > 0) {
-                isPlaceholder = false;
-                labels = log.history.slice(-8).map(h => new Date(h.date).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' }));
-                data = log.history.slice(-8).map(h => h.maxWeight);
-            }
-
-            if (progressChartInstance) {
-                progressChartInstance.destroy();
-            }
-
-            progressChartInstance = new Chart(ctx, {
-                type: 'line',
-                data: {
-                    labels,
-                    datasets: [{
-                        label: isPlaceholder ? 'Aucune donnée encore' : 'Charge max (kg)',
-                        data,
-                        borderColor: isPlaceholder ? '#3f3f46' : '#10b981',
-                        backgroundColor: 'rgba(16, 185, 129, 0.12)',
-                        borderWidth: 2.5,
-                        pointBackgroundColor: '#10b981',
-                        pointRadius: 4,
-                        tension: 0.35,
-                        fill: true
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: {
-                        legend: { display: false }
-                    },
-                    scales: {
-                        x: {
-                            grid: { color: 'rgba(255,255,255,0.04)' },
-                            ticks: { color: '#71717a', font: { size: 10 } }
-                        },
-                        y: {
-                            beginAtZero: true,
-                            grid: { color: 'rgba(255,255,255,0.04)' },
-                            ticks: { color: '#71717a', font: { size: 10 } }
-                        }
-                    }
-                }
-            });
-        }
-
-        function updateMuscleChart() {
-            const ctx = document.getElementById('muscleChart').getContext('2d');
-            const counts = { Pectoraux: 0, Dos: 0, Jambes: 0, Épaules: 0, Bras: 0, Abdos: 0 };
-
-            appState.history.forEach(w => {
-                if (w.muscleSets) {
-                    Object.entries(w.muscleSets).forEach(([m, c]) => {
-                        if (counts[m] !== undefined) counts[m] += c;
-                    });
-                }
-            });
-
-            const total = Object.values(counts).reduce((a, b) => a + b, 0);
-            // Si 0 séance faite, afficher la répartition théorique du programme actuel
-            if (total === 0 && appState.program) {
-                appState.program.days.forEach(d => {
-                    d.exercises.forEach(e => {
-                        const ex = getExerciseById(e.exerciseId);
-                        if (ex && counts[ex.muscle] !== undefined) {
-                            counts[ex.muscle] += e.sets;
-                        }
-                    });
-                });
-            }
-
-            if (muscleChartInstance) {
-                muscleChartInstance.destroy();
-            }
-
-            muscleChartInstance = new Chart(ctx, {
-                type: 'doughnut',
-                data: {
-                    labels: Object.keys(counts),
-                    datasets: [{
-                        data: Object.values(counts),
-                        backgroundColor: ['#10b981', '#3b82f6', '#f97316', '#eab308', '#a855f7', '#ec4899'],
-                        borderColor: '#18181b',
-                        borderWidth: 2
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    cutout: '68%',
-                    plugins: {
-                        legend: {
-                            position: 'right',
-                            labels: { color: '#a1a1aa', font: { size: 11 }, boxWidth: 10, padding: 10 }
-                        }
-                    }
-                }
-            });
-        }
-
-        /**
-         * RENDU ONGLET 2 : PROGRAMME D'ENTRAÎNEMENT
-         */
+// ... existing code ... -->
         function renderProgram() {
             const prog = appState.program;
             document.getElementById('program-split-badge').textContent = `${prog.splitName} • ${prog.goalLabel}`;
@@ -1214,17 +863,22 @@
                 const isNext = (appState.nextDayIndex % prog.days.length) === dayIdx;
                 return `
                     <div class="bg-zinc-900 border ${isNext ? 'border-emerald-500/40' : 'border-zinc-800'} rounded-3xl p-4 space-y-3">
-                        <div class="flex items-center justify-between gap-2">
-                            <div>
-                                <div class="flex items-center gap-2">
+                        <div class="flex items-start justify-between gap-2">
+                            <div class="min-w-0 flex-1">
+                                <div class="flex items-center gap-2 flex-wrap">
                                     <h3 class="text-sm font-extrabold text-white">${day.name}</h3>
                                     ${isNext ? '<span class="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-400 text-[10px] font-bold">Suivante</span>' : ''}
                                 </div>
-                                <p class="text-[11px] text-zinc-400 mt-0.5">${day.focus}</p>
+                                <p class="text-[11px] text-zinc-400 mt-0.5">${day.focus || 'Séance personnalisée'}</p>
                             </div>
-                            <button onclick="startWorkoutForDay(${dayIdx})" class="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-extrabold text-xs flex items-center gap-1 active:scale-95 transition">
-                                <i data-lucide="play" class="w-3.5 h-3.5 fill-zinc-950"></i> Lancer
-                            </button>
+                            <div class="flex items-center gap-1.5 shrink-0">
+                                <button onclick="openWorkoutEditor(${dayIdx})" class="px-3 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-700/80 text-zinc-200 font-bold text-xs flex items-center gap-1 active:scale-95 transition" title="Modifier cette séance">
+                                    <i data-lucide="pencil" class="w-3.5 h-3.5 text-emerald-400"></i> Éditer
+                                </button>
+                                <button onclick="startWorkoutForDay(${dayIdx})" class="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-extrabold text-xs flex items-center gap-1 active:scale-95 transition">
+                                    <i data-lucide="play" class="w-3.5 h-3.5 fill-zinc-950"></i> Lancer
+                                </button>
+                            </div>
                         </div>
 
                         <div class="divide-y divide-zinc-800/80">
@@ -1232,15 +886,16 @@
                                 const ex = getExerciseById(item.exerciseId);
                                 if (!ex) return '';
                                 const lastLog = appState.exerciseLogs[ex.id];
+                                const weightDisplay = item.defaultWeight ? `${item.defaultWeight}kg` : (lastLog ? `${lastLog.weight}kg` : '');
                                 return `
                                     <div class="py-2.5 flex items-center justify-between gap-2">
                                         <div class="flex-1 min-w-0" onclick="openExerciseDetail('${ex.id}')">
                                             <div class="text-xs font-bold text-zinc-100 truncate">${ex.name}</div>
-                                            <div class="flex items-center gap-2 text-[11px] text-zinc-400 mt-0.5">
+                                            <div class="flex items-center gap-2 text-[11px] text-zinc-400 mt-0.5 flex-wrap">
                                                 <span class="text-emerald-400 font-semibold">${item.sets} × ${item.reps}</span>
+                                                ${weightDisplay ? `<span>•</span><span class="text-zinc-300 font-semibold">${weightDisplay}</span>` : ''}
                                                 <span>•</span>
                                                 <span>Repos ${item.rest}s</span>
-                                                ${lastLog ? `<span class="text-zinc-500">• Dernier : ${lastLog.weight}kg</span>` : ''}
                                             </div>
                                         </div>
                                         <div class="flex items-center gap-1">
@@ -1277,6 +932,281 @@
         }
 
         /**
+         * ÉDITEUR COMPLET DE SÉANCE (Renommer, Réorganiser, Séries/Reps/Poids/Repos, Ajout/Suppression)
+         */
+        function createNewWorkoutDay() {
+            const newIdx = appState.program.days.length;
+            const defaultEx = getAllExercises()[0];
+            appState.program.days.push({
+                id: 'day_' + Date.now(),
+                name: `Séance ${newIdx + 1} • Personnalisée`,
+                focus: 'Entraînement sur mesure',
+                exercises: [
+                    {
+                        exerciseId: defaultEx ? defaultEx.id : 'bench_barbell',
+                        sets: 3,
+                        reps: '10',
+                        defaultWeight: '',
+                        rest: 90
+                    }
+                ]
+            });
+            saveState();
+            renderProgram();
+            openWorkoutEditor(newIdx);
+        }
+
+        function openWorkoutEditor(dayIdx) {
+            const day = appState.program.days[dayIdx];
+            if (!day) return;
+
+            // Copie profonde pour édition sûre avant enregistrement
+            editorState = {
+                dayIdx,
+                name: day.name,
+                focus: day.focus || '',
+                exercises: day.exercises.map(e => ({
+                    exerciseId: e.exerciseId,
+                    sets: e.sets || 3,
+                    reps: e.reps || '10',
+                    defaultWeight: e.defaultWeight !== undefined ? e.defaultWeight : '',
+                    rest: e.rest || 90
+                }))
+            };
+
+            document.getElementById('editor-day-name').value = editorState.name;
+            document.getElementById('editor-day-focus').value = editorState.focus;
+            document.getElementById('editor-custom-ex-name').value = '';
+            document.getElementById('editor-lib-search').value = '';
+            document.getElementById('editor-lib-muscle').value = 'ALL';
+
+            const delBtn = document.getElementById('btn-delete-workout-day');
+            delete delBtn.dataset.confirmed;
+            delBtn.innerHTML = '<i data-lucide="trash-2" class="w-4 h-4"></i> Supprimer';
+            delBtn.className = 'px-3.5 py-3 rounded-2xl bg-red-500/10 border border-red-500/25 text-red-400 text-xs font-bold flex items-center gap-1.5 active:scale-95 transition';
+
+            renderWorkoutEditorExercises();
+            renderEditorLibraryPicker();
+            openModal('workout-editor-modal');
+        }
+
+        function renderWorkoutEditorExercises() {
+            if (!editorState) return;
+            const list = document.getElementById('editor-exercises-list');
+            document.getElementById('editor-ex-count').textContent = `${editorState.exercises.length} exercice${editorState.exercises.length > 1 ? 's' : ''}`;
+
+            if (editorState.exercises.length === 0) {
+                list.innerHTML = `<div class="p-4 rounded-2xl bg-zinc-950 border border-zinc-800 text-center text-xs text-zinc-400">Aucun exercice. Ajoutes-en un ci-dessous.</div>`;
+                return;
+            }
+
+            list.innerHTML = editorState.exercises.map((item, idx) => {
+                const ex = getExerciseById(item.exerciseId);
+                const exName = ex ? ex.name : 'Exercice inconnu';
+                const exMuscle = ex ? ex.muscle : '';
+
+                return `
+                    <div class="bg-zinc-950 border border-zinc-800 rounded-2xl p-3 space-y-2.5">
+                        <!-- Ligne titre + contrôles ordre / suppression -->
+                        <div class="flex items-center justify-between gap-2">
+                            <div class="min-w-0 flex-1">
+                                <span class="text-[10px] font-bold text-emerald-400 uppercase">${exMuscle}</span>
+                                <div class="text-xs font-extrabold text-white truncate">${exName}</div>
+                            </div>
+                            <div class="flex items-center gap-1 shrink-0">
+                                <button type="button" onclick="moveEditorExercise(${idx}, -1)" ${idx === 0 ? 'disabled' : ''} class="p-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-300 disabled:opacity-30 active:scale-90 transition" title="Monter">
+                                    <i data-lucide="arrow-up" class="w-3.5 h-3.5"></i>
+                                </button>
+                                <button type="button" onclick="moveEditorExercise(${idx}, 1)" ${idx === editorState.exercises.length - 1 ? 'disabled' : ''} class="p-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-300 disabled:opacity-30 active:scale-90 transition" title="Descendre">
+                                    <i data-lucide="arrow-down" class="w-3.5 h-3.5"></i>
+                                </button>
+                                <button type="button" onclick="removeEditorExercise(${idx})" class="p-1.5 rounded-lg bg-red-500/10 border border-red-500/20 text-red-400 active:scale-90 transition" title="Supprimer l'exercice">
+                                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Grille Séries / Reps / Poids / Repos -->
+                        <div class="grid grid-cols-4 gap-1.5">
+                            <div>
+                                <label class="block text-[10px] font-semibold text-zinc-400 text-center mb-1">Séries</label>
+                                <input type="number" min="1" max="20" inputmode="numeric" value="${item.sets}"
+                                    onchange="updateEditorExerciseField(${idx}, 'sets', this.value)"
+                                    class="w-full bg-zinc-900 border border-zinc-800 rounded-xl py-1.5 text-center text-xs font-extrabold text-white focus:outline-none focus:border-emerald-500">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-semibold text-zinc-400 text-center mb-1">Reps</label>
+                                <input type="text" value="${item.reps}" placeholder="8-12"
+                                    onchange="updateEditorExerciseField(${idx}, 'reps', this.value)"
+                                    class="w-full bg-zinc-900 border border-zinc-800 rounded-xl py-1.5 text-center text-xs font-extrabold text-white focus:outline-none focus:border-emerald-500">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-semibold text-zinc-400 text-center mb-1">Poids (kg)</label>
+                                <input type="number" step="0.5" min="0" inputmode="decimal" value="${item.defaultWeight}" placeholder="Auto"
+                                    onchange="updateEditorExerciseField(${idx}, 'defaultWeight', this.value)"
+                                    class="w-full bg-zinc-900 border border-zinc-800 rounded-xl py-1.5 text-center text-xs font-extrabold text-emerald-400 placeholder-zinc-600 focus:outline-none focus:border-emerald-500">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-semibold text-zinc-400 text-center mb-1">Repos (s)</label>
+                                <input type="number" step="5" min="0" inputmode="numeric" value="${item.rest}"
+                                    onchange="updateEditorExerciseField(${idx}, 'rest', this.value)"
+                                    class="w-full bg-zinc-900 border border-zinc-800 rounded-xl py-1.5 text-center text-xs font-extrabold text-white focus:outline-none focus:border-emerald-500">
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        function updateEditorExerciseField(idx, field, val) {
+            if (!editorState || !editorState.exercises[idx]) return;
+            if (field === 'sets') {
+                editorState.exercises[idx].sets = Math.max(1, parseInt(val, 10) || 1);
+            } else if (field === 'reps') {
+                editorState.exercises[idx].reps = val.trim() || '10';
+            } else if (field === 'defaultWeight') {
+                editorState.exercises[idx].defaultWeight = val === '' ? '' : Math.max(0, parseFloat(val));
+            } else if (field === 'rest') {
+                editorState.exercises[idx].rest = Math.max(0, parseInt(val, 10) || 60);
+            }
+        }
+
+        function moveEditorExercise(idx, direction) {
+            if (!editorState) return;
+            const targetIdx = idx + direction;
+            if (targetIdx < 0 || targetIdx >= editorState.exercises.length) return;
+            const temp = editorState.exercises[idx];
+            editorState.exercises[idx] = editorState.exercises[targetIdx];
+            editorState.exercises[targetIdx] = temp;
+            renderWorkoutEditorExercises();
+        }
+
+        function removeEditorExercise(idx) {
+            if (!editorState) return;
+            editorState.exercises.splice(idx, 1);
+            renderWorkoutEditorExercises();
+        }
+
+        function renderEditorLibraryPicker() {
+            const q = (document.getElementById('editor-lib-search').value || '').toLowerCase().trim();
+            const muscle = document.getElementById('editor-lib-muscle').value;
+            const matches = getAllExercises().filter(ex => {
+                const okMuscle = muscle === 'ALL' || ex.muscle === muscle;
+                const okQuery = !q || ex.name.toLowerCase().includes(q) || ex.muscle.toLowerCase().includes(q);
+                return okMuscle && okQuery;
+            });
+
+            const container = document.getElementById('editor-lib-picker-list');
+            container.innerHTML = matches.map(ex => `
+                <button type="button" onclick="addExerciseToEditor('${ex.id}')" class="w-full px-3 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-800/90 flex items-center justify-between text-left transition active:scale-[0.99]">
+                    <div class="min-w-0 pr-2">
+                        <div class="text-xs font-bold text-white truncate">${ex.name}</div>
+                        <div class="text-[10px] text-zinc-400">${ex.muscle} • ${ex.equipLabel}</div>
+                    </div>
+                    <span class="px-2 py-1 rounded-lg bg-emerald-500/15 text-emerald-400 text-[10px] font-extrabold shrink-0">+ Ajouter</span>
+                </button>
+            `).join('');
+        }
+
+        function addExerciseToEditor(exId) {
+            if (!editorState) return;
+            const lastLog = appState.exerciseLogs[exId];
+            editorState.exercises.push({
+                exerciseId: exId,
+                sets: 3,
+                reps: '8-12',
+                defaultWeight: lastLog ? lastLog.weight : '',
+                rest: 90
+            });
+            renderWorkoutEditorExercises();
+            showToast('Exercice ajouté à la séance', 'success');
+        }
+
+        function addCustomExerciseInEditor() {
+            const nameInput = document.getElementById('editor-custom-ex-name');
+            const muscleSelect = document.getElementById('editor-custom-ex-muscle');
+            const name = nameInput.value.trim();
+            if (!name) {
+                showToast('Entre un nom pour l’exercice personnalisé', 'error');
+                return;
+            }
+            const customId = 'custom_' + Date.now();
+            const newEx = {
+                id: customId,
+                name,
+                muscle: muscleSelect.value,
+                equip: 'custom',
+                equipLabel: 'Personnalisé',
+                compound: false,
+                instructions: 'Exercice personnalisé ajouté par l’utilisateur.',
+                tips: 'Maintiens une exécution contrôlée et note tes charges à chaque séance.'
+            };
+            appState.customExercises.push(newEx);
+            nameInput.value = '';
+            addExerciseToEditor(customId);
+            renderEditorLibraryPicker();
+        }
+
+        function deleteWorkoutDayFromEditor() {
+            if (!editorState) return;
+            if (appState.program.days.length <= 1) {
+                showToast('Tu dois conserver au moins une séance dans ton programme', 'error');
+                return;
+            }
+            const btn = document.getElementById('btn-delete-workout-day');
+            if (!btn.dataset.confirmed) {
+                btn.dataset.confirmed = 'true';
+                btn.innerHTML = '<i data-lucide="alert-triangle" class="w-4 h-4"></i> Confirmer ?';
+                btn.className = 'px-3.5 py-3 rounded-2xl bg-red-600 text-white text-xs font-extrabold flex items-center gap-1.5 transition';
+                lucide.createIcons();
+                return;
+            }
+            appState.program.days.splice(editorState.dayIdx, 1);
+            if (appState.nextDayIndex >= appState.program.days.length) {
+                appState.nextDayIndex = 0;
+            }
+            editorState = null;
+            saveState();
+            closeModal('workout-editor-modal');
+            renderAll();
+            showToast('Séance supprimée du programme');
+        }
+
+        function saveWorkoutEditor() {
+            if (!editorState) return;
+            const newName = document.getElementById('editor-day-name').value.trim();
+            const newFocus = document.getElementById('editor-day-focus').value.trim();
+
+            if (!newName) {
+                showToast('Le nom de la séance ne peut pas être vide', 'error');
+                return;
+            }
+            if (editorState.exercises.length === 0) {
+                showToast('Ajoute au moins un exercice à la séance', 'error');
+                return;
+            }
+
+            const day = appState.program.days[editorState.dayIdx];
+            day.name = newName;
+            day.focus = newFocus || 'Séance personnalisée';
+            day.exercises = editorState.exercises.map(e => ({
+                exerciseId: e.exerciseId,
+                sets: e.sets,
+                reps: e.reps,
+                defaultWeight: e.defaultWeight,
+                rest: e.rest
+            }));
+
+            editorState = null;
+            saveState();
+            closeModal('workout-editor-modal');
+            renderAll();
+            showToast('Séance enregistrée !', 'success');
+        }
+
+        /**
          * RENDU ONGLET 3 : MODE SÉANCE ACTIVE (WORKOUT TRACKER)
          */
         function startNextScheduledWorkout() {
@@ -1298,11 +1228,12 @@
                 const lastLog = appState.exerciseLogs[item.exerciseId];
                 const [minReps, maxReps] = parseRepRange(item.reps);
 
-                // Suggestion de surcharge progressive locale
-                let suggestedWeight = lastLog ? lastLog.weight : 0;
+                // Priorité au poids configuré manuellement dans la séance, sinon dernière perf
+                const hasManualWeight = item.defaultWeight !== undefined && item.defaultWeight !== '';
+                let suggestedWeight = hasManualWeight ? parseFloat(item.defaultWeight) : (lastLog ? lastLog.weight : 0);
                 let overloadSuggestion = null;
 
-                if (lastLog && lastLog.weight > 0 && lastLog.reps >= maxReps) {
+                if (!hasManualWeight && lastLog && lastLog.weight > 0 && lastLog.reps >= maxReps) {
                     suggestedWeight = +(lastLog.weight + 2.5).toFixed(1);
                     overloadSuggestion = `Objectif atteint la dernière fois (${lastLog.weight}kg × ${lastLog.reps}) ! Essaie ${suggestedWeight}kg aujourd'hui.`;
                 }
@@ -1708,7 +1639,7 @@
 
         function renderExerciseLibrary() {
             const query = (document.getElementById('lib-search').value || '').toLowerCase().trim();
-            const filtered = EXERCISE_DB.filter(ex => {
+            const filtered = getAllExercises().filter(ex => {
                 const matchMuscle = libMuscleFilter === 'ALL' || ex.muscle === libMuscleFilter;
                 const matchEquip = libEquipFilter === 'ALL' || ex.equip === libEquipFilter;
                 const matchQuery = !query || ex.name.toLowerCase().includes(query) || ex.muscle.toLowerCase().includes(query);
@@ -1801,7 +1732,7 @@
 
         function filterSwapModalList() {
             const q = (document.getElementById('swap-search-input').value || '').toLowerCase().trim();
-            const results = EXERCISE_DB.filter(ex => !q || ex.name.toLowerCase().includes(q) || ex.muscle.toLowerCase().includes(q));
+            const results = getAllExercises().filter(ex => !q || ex.name.toLowerCase().includes(q) || ex.muscle.toLowerCase().includes(q));
 
             const list = document.getElementById('swap-modal-list');
             list.innerHTML = results.map(ex => `
@@ -1923,8 +1854,12 @@
         /**
          * UTILITAIRES
          */
+        function getAllExercises() {
+            return [...EXERCISE_DB, ...(appState.customExercises || [])];
+        }
+
         function getExerciseById(id) {
-            return EXERCISE_DB.find(e => e.id === id);
+            return getAllExercises().find(e => e.id === id);
         }
 
         function parseRepRange(rangeStr) {
