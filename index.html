@@ -27,10 +27,17 @@
                             925: '#111114',
                             950: '#09090b',
                         },
+                        emerald: {
+                            300: '#f87171',
+                            400: '#ef4444',
+                            500: '#BB0B0B',
+                            600: '#990909',
+                            950: '#2a0404',
+                        },
                         neon: {
-                            DEFAULT: '#10b981',
-                            bright: '#34d399',
-                            dark: '#059669',
+                            DEFAULT: '#BB0B0B',
+                            bright: '#ef4444',
+                            dark: '#990909',
                         }
                     }
                 }
@@ -84,15 +91,19 @@
 
     <header class="sticky top-0 z-30 glass-panel border-b border-zinc-800/80 px-4 py-3 flex items-center justify-between">
         <div class="flex items-center gap-2.5">
-            <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400 to-emerald-600 flex items-center justify-center shadow-lg shadow-emerald-500/20">
-                <i data-lucide="zap" class="w-5 h-5 text-zinc-950 fill-zinc-950"></i>
+            <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#ef4444] to-[#BB0B0B] flex items-center justify-center shadow-lg shadow-[#BB0B0B]/30">
+                <i data-lucide="zap" class="w-5 h-5 text-white fill-white"></i>
             </div>
             <div>
-                <h1 class="text-base font-extrabold tracking-tight text-white leading-none">APEX <span class="text-emerald-400 font-black">AI</span></h1>
+                <h1 class="text-base font-extrabold tracking-tight text-white leading-none">APEX <span class="text-[#ef4444] font-black">AI</span></h1>
                 <p class="text-[11px] text-zinc-400 font-medium mt-0.5">Coach Local • Hors-ligne</p>
             </div>
         </div>
         <div class="flex items-center gap-2">
+            <button type="button" onclick="openCoachChatModal()" class="px-2.5 py-2 rounded-xl bg-[#BB0B0B]/20 border border-[#BB0B0B]/50 text-[#ef4444] hover:bg-[#BB0B0B]/30 text-xs font-extrabold flex items-center gap-1.5 active:scale-95 transition" title="Coach IA Muscu">
+                <i data-lucide="bot" class="w-4 h-4"></i>
+                <span>Coach IA</span>
+            </button>
             <button type="button" onclick="openModal('pwa-modal')" class="p-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-emerald-400 active:scale-95 transition" title="Installer sur telephone">
                 <i data-lucide="smartphone" class="w-4 h-4"></i>
             </button>
@@ -132,14 +143,14 @@
             <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-zinc-900 via-zinc-900 to-emerald-950/40 border border-zinc-800 p-5 shadow-xl">
                 <div>
                     <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-400 text-xs font-bold mb-2">
-                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Prochaine séance prête
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> <span id="dash-program-name-badge">Prochaine séance prête</span>
                     </span>
                     <h2 id="dash-next-workout-title" class="text-xl font-extrabold text-white">Séance 1</h2>
                     <p id="dash-next-workout-meta" class="text-xs text-zinc-400 mt-1">Programme personnalisé IA</p>
                 </div>
                 <div class="mt-4 flex gap-2.5">
-                    <button type="button" onclick="startNextScheduledWorkout()" class="flex-1 py-3.5 px-4 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-extrabold text-sm flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/20 active:scale-[0.98] transition">
-                        <i data-lucide="play" class="w-4 h-4 fill-zinc-950"></i> Démarrer la séance
+                    <button type="button" onclick="startNextScheduledWorkout()" class="flex-1 py-3.5 px-4 rounded-2xl bg-[#BB0B0B] hover:bg-[#d10d0d] text-white font-extrabold text-sm flex items-center justify-center gap-2 shadow-lg shadow-[#BB0B0B]/30 active:scale-[0.98] transition">
+                        <i data-lucide="play" class="w-4 h-4 fill-white"></i> Démarrer la séance
                     </button>
                     <button type="button" onclick="switchTab('program')" class="py-3.5 px-3.5 rounded-2xl bg-zinc-800/90 hover:bg-zinc-800 text-zinc-200 font-semibold text-sm flex items-center justify-center active:scale-95 transition" title="Voir le programme">
                         <i data-lucide="calendar" class="w-4 h-4"></i>
@@ -148,50 +159,159 @@
             </div>
 
             <div class="grid grid-cols-3 gap-2.5">
-                <div class="bg-zinc-900/90 border border-zinc-800/80 rounded-2xl p-3.5">
-                    <div class="flex items-center gap-1.5 text-zinc-400 text-xs font-medium mb-1">
-                        <i data-lucide="dumbbell" class="w-3.5 h-3.5 text-emerald-400"></i> Séances
-                    </div>
-                    <div id="stat-total-workouts" class="text-2xl font-black text-white tabular-nums">0</div>
+                <div class="bg-zinc-900/90 border border-zinc-800/80 rounded-2xl p-3.5 text-center">
+                    <div class="text-[11px] font-semibold text-zinc-400">Séances</div>
+                    <div id="stat-total-workouts" class="text-xl font-black text-white mt-0.5 tabular-nums">0</div>
                     <div class="text-[10px] text-zinc-500 mt-0.5">terminées</div>
                 </div>
-                <div class="bg-zinc-900/90 border border-zinc-800/80 rounded-2xl p-3.5">
-                    <div class="flex items-center gap-1.5 text-zinc-400 text-xs font-medium mb-1">
-                        <i data-lucide="weight" class="w-3.5 h-3.5 text-orange-400"></i> Volume
-                    </div>
-                    <div id="stat-total-volume" class="text-2xl font-black text-white tabular-nums">0<span class="text-xs font-bold text-zinc-400 ml-0.5">t</span></div>
+                <div class="bg-zinc-900/90 border border-zinc-800/80 rounded-2xl p-3.5 text-center">
+                    <div class="text-[11px] font-semibold text-zinc-400">Volume</div>
+                    <div id="stat-total-volume" class="text-xl font-black text-emerald-400 mt-0.5 tabular-nums">0,0<span class="text-xs font-bold text-zinc-400 ml-0.5">t</span></div>
                     <div class="text-[10px] text-zinc-500 mt-0.5">soulevées</div>
                 </div>
-                <div class="bg-zinc-900/90 border border-zinc-800/80 rounded-2xl p-3.5">
-                    <div class="flex items-center gap-1.5 text-zinc-400 text-xs font-medium mb-1">
-                        <i data-lucide="flame" class="w-3.5 h-3.5 text-amber-400"></i> Série
-                    </div>
-                    <div id="stat-streak" class="text-2xl font-black text-white tabular-nums">0<span class="text-xs font-bold text-zinc-400 ml-0.5">sem</span></div>
+                <div class="bg-zinc-900/90 border border-zinc-800/80 rounded-2xl p-3.5 text-center">
+                    <div class="text-[11px] font-semibold text-zinc-400">Série</div>
+                    <div id="stat-streak" class="text-xl font-black text-white mt-0.5 tabular-nums">0<span class="text-xs font-bold text-zinc-400 ml-0.5">sem</span></div>
                     <div class="text-[10px] text-zinc-500 mt-0.5">consécutives</div>
                 </div>
             </div>
 
-            <div class="bg-zinc-900/90 border border-zinc-800/80 rounded-3xl p-4">
-                <div class="flex items-center justify-between gap-2 mb-3">
-                    <div>
+            <div class="bg-zinc-900/90 border border-zinc-800/80 rounded-3xl p-4 space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                    <div class="min-w-0">
                         <h3 class="text-sm font-bold text-white">Progression par exercice</h3>
-                        <p class="text-[11px] text-zinc-400">Charge maximale enregistrée (kg)</p>
+                        <p id="chart-exercise-subtitle" class="text-[11px] text-zinc-400 truncate">Charge maximale enregistrée (kg)</p>
                     </div>
-                    <select id="chart-exercise-select" onchange="updateProgressChart()" class="bg-zinc-800 border border-zinc-700 text-zinc-200 text-xs rounded-xl px-2.5 py-1.5 max-w-[155px] truncate focus:outline-none focus:border-emerald-500"></select>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <select id="chart-exercise-select" onchange="updateProgressChart()" class="bg-zinc-800 border border-zinc-700 text-zinc-200 text-xs rounded-xl px-2.5 py-1.5 max-w-[140px] sm:max-w-[175px] truncate focus:outline-none focus:border-[#BB0B0B]"></select>
+                        <button type="button" onclick="openTrackExerciseModal()" class="w-8 h-8 rounded-xl bg-[#BB0B0B] hover:bg-[#d10d0d] text-white font-black flex items-center justify-center shadow-md shadow-[#BB0B0B]/30 active:scale-95 transition shrink-0" title="Suivre un exercice">
+                            <i data-lucide="plus" class="w-4 h-4 stroke-[3]"></i>
+                        </button>
+                    </div>
                 </div>
                 <div class="relative h-44 w-full">
                     <canvas id="progressChart"></canvas>
                 </div>
+                <div id="chart-quick-log-bar" class="pt-2 border-t border-zinc-800/80 flex items-center justify-between gap-2">
+                    <div id="chart-current-pr-badge" class="text-[11px] text-zinc-400 truncate">Aucune perf enregistrée</div>
+                    <button type="button" onclick="openQuickLogForSelectedExercise()" class="px-2.5 py-1.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-700/80 text-emerald-400 text-[11px] font-bold flex items-center gap-1 active:scale-95 transition shrink-0">
+                        <i data-lucide="plus-circle" class="w-3.5 h-3.5"></i> Noter une perf
+                    </button>
+                </div>
             </div>
 
             <div class="bg-zinc-900/90 border border-zinc-800/80 rounded-3xl p-4">
-                <div class="mb-3">
-                    <h3 class="text-sm font-bold text-white">Répartition musculaire</h3>
-                    <p class="text-[11px] text-zinc-400">Séries validées par groupe musculaire</p>
+                <div class="flex items-center justify-between mb-3">
+                    <div>
+                        <h3 class="text-sm font-bold text-white">Muscles & Récupération</h3>
+                        <p id="muscle-panel-subtitle" class="text-[11px] text-zinc-400">État de fatigue et récupération musculaire</p>
+                    </div>
+                    <span id="muscle-fresh-count" class="px-2.5 py-1 rounded-full bg-zinc-800 text-[11px] font-bold text-emerald-400">100% prêts</span>
                 </div>
-                <div class="relative h-44 w-full flex items-center justify-center">
-                    <canvas id="muscleChart"></canvas>
+
+                <div class="grid grid-cols-3 gap-1 bg-zinc-950 p-1 rounded-2xl border border-zinc-800/90 mb-4">
+                    <button type="button" onclick="setMuscleViewMode('series')" id="muscle-tab-series" class="py-2 rounded-xl text-xs font-bold text-zinc-400 hover:text-white transition">Séries</button>
+                    <button type="button" onclick="setMuscleViewMode('fatigue')" id="muscle-tab-fatigue" class="py-2 rounded-xl text-xs font-extrabold bg-zinc-700 text-white shadow transition">Fatigue</button>
+                    <button type="button" onclick="setMuscleViewMode('force')" id="muscle-tab-force" class="py-2 rounded-xl text-xs font-bold text-zinc-400 hover:text-white transition">Force</button>
                 </div>
+
+                <div id="muscle-view-fatigue" class="space-y-3">
+                    <div class="grid grid-cols-2 gap-2 items-center justify-items-center bg-[#141416] border border-zinc-800/80 rounded-2xl py-3.5 px-2">
+                        <div class="flex flex-col items-center">
+                            <svg viewBox="0 0 220 430" class="w-40 h-72 overflow-visible">
+                                <path d="M110 18 C97 18 91 27 92 40 C93 50 99 57 102 61 L101 70 L74 79 C63 83 57 93 54 107 L44 148 L28 183 L15 198 C12 202 14 207 19 206 L28 198 L24 218 C24 221 28 222 30 218 L35 203 L35 222 C35 225 39 225 40 221 L42 204 L44 219 C45 222 48 221 48 217 L48 197 L57 166 L67 132 L71 174 L66 218 L68 278 L73 324 L69 366 L73 398 L61 410 C58 413 61 417 67 417 L83 417 C87 417 89 413 88 408 L86 382 L92 332 L92 282 L98 228 L110 218 L122 228 L128 282 L128 332 L134 382 L132 408 C131 413 133 417 137 417 L153 417 C159 417 162 413 159 410 L147 398 L151 366 L147 324 L152 278 L154 218 L149 174 L153 132 L163 166 L172 197 L172 217 C172 221 175 222 176 219 L178 204 L180 221 C181 225 185 225 185 222 L185 203 L190 218 C192 222 196 221 196 218 L192 198 L201 206 C206 207 208 202 205 198 L192 183 L176 148 L166 107 C163 93 157 83 146 79 L119 70 L118 61 C121 57 127 50 128 40 C129 27 123 18 110 18 Z"
+                                    fill="#18181b" stroke="#9ca3af" stroke-width="2.2" stroke-linejoin="round"/>
+                                <g stroke="#18181b" stroke-width="1.3" stroke-linejoin="round">
+                                    <path data-part="traps" onclick="selectBodyMuscle('traps')" class="cursor-pointer transition-colors" d="M100 66 L78 78 L94 81 L102 74 Z M120 66 L142 78 L126 81 L118 74 Z" fill="#d4d4d8"/>
+                                    <path data-part="chest" onclick="selectBodyMuscle('chest')" class="cursor-pointer transition-colors" d="M108 82 L79 84 C73 94 74 108 83 114 L108 112 Z" fill="#d4d4d8"/>
+                                    <path data-part="chest" onclick="selectBodyMuscle('chest')" class="cursor-pointer transition-colors" d="M112 82 L141 84 C147 94 146 108 137 114 L112 112 Z" fill="#d4d4d8"/>
+                                    <path data-part="shoulders" onclick="selectBodyMuscle('shoulders')" class="cursor-pointer transition-colors" d="M76 82 C64 85 57 96 57 111 L69 108 L74 92 Z" fill="#d4d4d8"/>
+                                    <path data-part="shoulders" onclick="selectBodyMuscle('shoulders')" class="cursor-pointer transition-colors" d="M144 82 C156 85 163 96 163 111 L151 108 L146 92 Z" fill="#d4d4d8"/>
+                                    <path data-part="biceps" onclick="selectBodyMuscle('biceps')" class="cursor-pointer transition-colors" d="M57 113 L49 144 L60 147 L68 115 Z" fill="#d4d4d8"/>
+                                    <path data-part="biceps" onclick="selectBodyMuscle('biceps')" class="cursor-pointer transition-colors" d="M163 113 L171 144 L160 147 L152 115 Z" fill="#d4d4d8"/>
+                                    <path data-part="forearms" onclick="selectBodyMuscle('forearms')" class="cursor-pointer transition-colors" d="M48 148 L35 184 L45 188 L59 151 Z" fill="#d4d4d8"/>
+                                    <path data-part="forearms" onclick="selectBodyMuscle('forearms')" class="cursor-pointer transition-colors" d="M172 148 L185 184 L175 188 L161 151 Z" fill="#d4d4d8"/>
+                                    <path data-part="abs" onclick="selectBodyMuscle('abs')" class="cursor-pointer transition-colors" d="M94 116 L108 116 L108 132 L94 132 Z M112 116 L126 116 L126 132 L112 132 Z M94 135 L108 135 L108 151 L94 151 Z M112 135 L126 135 L126 151 L112 151 Z M95 154 L108 154 L108 171 L96 171 Z M112 154 L125 154 L124 171 L112 171 Z M97 174 L108 174 L108 196 L102 196 Z M112 174 L123 174 L118 196 L112 196 Z" fill="#d4d4d8"/>
+                                    <path data-part="abs" onclick="selectBodyMuscle('abs')" class="cursor-pointer transition-colors" d="M77 116 L90 120 L91 174 L76 164 L74 136 Z M143 116 L130 120 L129 174 L144 164 L146 136 Z" fill="#d4d4d8"/>
+                                    <path data-part="quads" onclick="selectBodyMuscle('quads')" class="cursor-pointer transition-colors" d="M74 178 L88 188 L82 214 L71 204 Z M146 178 L132 188 L138 214 L149 204 Z" fill="#d4d4d8"/>
+                                    <path data-part="quads" onclick="selectBodyMuscle('quads')" class="cursor-pointer transition-colors" d="M71 208 L83 218 L81 286 L71 274 L68 236 Z M90 194 L103 206 L97 292 L84 292 L85 220 Z" fill="#d4d4d8"/>
+                                    <path data-part="quads" onclick="selectBodyMuscle('quads')" class="cursor-pointer transition-colors" d="M149 208 L137 218 L139 286 L149 274 L152 236 Z M130 194 L117 206 L123 292 L136 292 L135 220 Z" fill="#d4d4d8"/>
+                                    <path data-part="calves" onclick="selectBodyMuscle('calves')" class="cursor-pointer transition-colors" d="M74 316 L84 316 L83 376 L75 372 L71 342 Z M146 316 L136 316 L137 376 L145 372 L149 342 Z" fill="#d4d4d8"/>
+                                </g>
+                            </svg>
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-400 mt-1">Face</span>
+                        </div>
+
+                        <div class="flex flex-col items-center">
+                            <svg viewBox="0 0 220 430" class="w-40 h-72 overflow-visible">
+                                <path d="M110 18 C97 18 91 27 92 40 C93 50 99 57 102 61 L101 70 L74 79 C63 83 57 93 54 107 L44 148 L28 183 L15 198 C12 202 14 207 19 206 L28 198 L24 218 C24 221 28 222 30 218 L35 203 L35 222 C35 225 39 225 40 221 L42 204 L44 219 C45 222 48 221 48 217 L48 197 L57 166 L67 132 L71 174 L66 218 L68 278 L73 324 L69 366 L73 398 L61 410 C58 413 61 417 67 417 L83 417 C87 417 89 413 88 408 L86 382 L92 332 L92 282 L98 228 L110 218 L122 228 L128 282 L128 332 L134 382 L132 408 C131 413 133 417 137 417 L153 417 C159 417 162 413 159 410 L147 398 L151 366 L147 324 L152 278 L154 218 L149 174 L153 132 L163 166 L172 197 L172 217 C172 221 175 222 176 219 L178 204 L180 221 C181 225 185 225 185 222 L185 203 L190 218 C192 222 196 221 196 218 L192 198 L201 206 C206 207 208 202 205 198 L192 183 L176 148 L166 107 C163 93 157 83 146 79 L119 70 L118 61 C121 57 127 50 128 40 C129 27 123 18 110 18 Z"
+                                    fill="#18181b" stroke="#9ca3af" stroke-width="2.2" stroke-linejoin="round"/>
+                                <g stroke="#18181b" stroke-width="1.3" stroke-linejoin="round">
+                                    <path data-part="traps" onclick="selectBodyMuscle('traps')" class="cursor-pointer transition-colors" d="M108 62 L84 78 L98 112 L108 136 Z M112 62 L136 78 L122 112 L112 136 Z" fill="#d4d4d8"/>
+                                    <path data-part="shoulders" onclick="selectBodyMuscle('shoulders')" class="cursor-pointer transition-colors" d="M77 82 C64 85 57 96 57 111 L74 106 L82 91 Z" fill="#d4d4d8"/>
+                                    <path data-part="shoulders" onclick="selectBodyMuscle('shoulders')" class="cursor-pointer transition-colors" d="M143 82 C156 85 163 96 163 111 L146 106 L138 91 Z" fill="#d4d4d8"/>
+                                    <path data-part="lats" onclick="selectBodyMuscle('lats')" class="cursor-pointer transition-colors" d="M74 109 L94 114 L106 142 L106 176 L83 166 L73 132 Z" fill="#d4d4d8"/>
+                                    <path data-part="lats" onclick="selectBodyMuscle('lats')" class="cursor-pointer transition-colors" d="M146 109 L126 114 L114 142 L114 176 L137 166 L147 132 Z" fill="#d4d4d8"/>
+                                    <path data-part="triceps" onclick="selectBodyMuscle('triceps')" class="cursor-pointer transition-colors" d="M57 113 L49 144 L60 147 L68 114 Z" fill="#d4d4d8"/>
+                                    <path data-part="triceps" onclick="selectBodyMuscle('triceps')" class="cursor-pointer transition-colors" d="M163 113 L171 144 L160 147 L152 114 Z" fill="#d4d4d8"/>
+                                    <path data-part="forearms" onclick="selectBodyMuscle('forearms')" class="cursor-pointer transition-colors" d="M48 148 L35 184 L45 188 L59 151 Z" fill="#d4d4d8"/>
+                                    <path data-part="forearms" onclick="selectBodyMuscle('forearms')" class="cursor-pointer transition-colors" d="M172 148 L185 184 L175 188 L161 151 Z" fill="#d4d4d8"/>
+                                    <path data-part="glutes" onclick="selectBodyMuscle('glutes')" class="cursor-pointer transition-colors" d="M82 174 L108 182 L108 214 L76 210 C71 196 74 182 82 174 Z" fill="#d4d4d8"/>
+                                    <path data-part="glutes" onclick="selectBodyMuscle('glutes')" class="cursor-pointer transition-colors" d="M138 174 L112 182 L112 214 L144 210 C149 196 146 182 138 174 Z" fill="#d4d4d8"/>
+                                    <path data-part="hamstrings" onclick="selectBodyMuscle('hamstrings')" class="cursor-pointer transition-colors" d="M74 215 L91 218 L89 294 L73 288 L70 248 Z M94 218 L104 222 L99 294 L92 294 Z" fill="#d4d4d8"/>
+                                    <path data-part="hamstrings" onclick="selectBodyMuscle('hamstrings')" class="cursor-pointer transition-colors" d="M146 215 L129 218 L131 294 L147 288 L150 248 Z M126 218 L116 222 L121 294 L128 294 Z" fill="#d4d4d8"/>
+                                    <path data-part="calves" onclick="selectBodyMuscle('calves')" class="cursor-pointer transition-colors" d="M74 314 L89 314 L87 378 L77 378 L71 344 Z M146 314 L131 314 L133 378 L143 378 L149 344 Z" fill="#d4d4d8"/>
+                                </g>
+                            </svg>
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-400 mt-1">Dos</span>
+                        </div>
+                    </div>
+
+                    <div id="selected-muscle-detail" class="bg-zinc-950 border border-zinc-800/90 rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2">
+                        <div class="min-w-0">
+                            <div id="selected-muscle-name" class="text-xs font-extrabold text-white truncate">Appuie sur un muscle</div>
+                            <div id="selected-muscle-status" class="text-[11px] text-zinc-400 truncate">Analyse de récupération en temps réel</div>
+                        </div>
+                        <span id="selected-muscle-badge" class="px-2.5 py-1 rounded-lg bg-zinc-800 text-zinc-300 text-[10px] font-bold shrink-0">Détail</span>
+                    </div>
+
+                    <div class="flex items-center justify-between flex-wrap gap-2 pt-1 text-[11px] text-zinc-300">
+                        <div class="flex items-center gap-3 flex-wrap">
+                            <span class="inline-flex items-center gap-1.5 font-semibold"><span class="w-2.5 h-2.5 rounded-full bg-[#ff4d3d] inline-block"></span> Fatigué (&lt;24h)</span>
+                            <span class="inline-flex items-center gap-1.5 font-semibold"><span class="w-2.5 h-2.5 rounded-full bg-[#ffd000] inline-block"></span> En récupération (24-72h)</span>
+                            <span class="inline-flex items-center gap-1.5 font-semibold"><span class="w-2.5 h-2.5 rounded-full bg-[#d4d4d8] inline-block"></span> Prêt</span>
+                        </div>
+                    </div>
+                    <p class="text-[11px] text-zinc-500 leading-snug">La fatigue indique à quand remonte le dernier entraînement ciblant chaque groupe musculaire.</p>
+                </div>
+
+                <div id="muscle-view-series" class="hidden space-y-3">
+                    <div class="grid grid-cols-12 gap-3 items-center">
+                        <div class="col-span-5 relative h-40">
+                            <canvas id="muscleChart"></canvas>
+                        </div>
+                        <div id="muscle-breakdown-list" class="col-span-7 space-y-1.5 max-h-44 overflow-y-auto pr-1"></div>
+                    </div>
+                </div>
+
+                <div id="muscle-view-force" class="hidden space-y-2" id="muscle-force-container">
+                    <div id="muscle-force-list" class="space-y-2"></div>
+                </div>
+            </div>
+
+            <div class="bg-zinc-900/90 border border-zinc-800/80 rounded-3xl p-4 space-y-3">
+                <div class="flex items-baseline justify-between gap-2">
+                    <div>
+                        <h3 id="calendar-year-title" class="text-2xl font-black text-white tracking-tight leading-none">2026</h3>
+                        <p class="text-[11px] text-zinc-400 mt-1.5">Un carré par jour, allumé les jours où tu t'es entraîné.</p>
+                    </div>
+                    <div class="text-right shrink-0">
+                        <span id="calendar-active-days-count" class="text-2xl font-black text-[#ff4d4d] tabular-nums">0</span>
+                        <span class="text-xs font-bold text-zinc-300 ml-1">jours</span>
+                    </div>
+                </div>
+
+                <div id="annual-calendar-grid" class="grid grid-cols-3 gap-x-3 gap-y-4 pt-1"></div>
             </div>
 
             <div class="space-y-2.5">
@@ -204,75 +324,27 @@
         </section>
 
         <section id="view-program" class="hidden space-y-5">
-            <div class="flex items-center justify-between">
-                <div>
-                    <h2 class="text-xl font-extrabold text-white">Mon Programme</h2>
+            <div class="flex items-start justify-between gap-2">
+                <div class="flex-1 min-w-0">
+                    <div id="program-title-display" onclick="startEditingProgramName()" class="group flex items-center gap-2 cursor-pointer">
+                        <h2 id="program-title-text" class="text-xl font-extrabold text-white truncate">Mon Programme</h2>
+                        <span class="p-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-400 group-hover:text-emerald-400 shrink-0 transition" title="Renommer le programme">
+                            <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                        </span>
+                    </div>
+                    <div id="program-title-edit-box" class="hidden flex items-center gap-1.5">
+                        <input type="text" id="program-title-input" maxlength="50" placeholder="Nom du programme..."
+                            onkeydown="handleProgramNameKeydown(event)"
+                            class="flex-1 min-w-0 bg-zinc-900 border border-emerald-500 rounded-xl px-3 py-1.5 text-base font-extrabold text-white focus:outline-none">
+                        <button type="button" onclick="saveProgramName()" class="p-2 rounded-xl bg-emerald-500 text-zinc-950 font-extrabold active:scale-95 transition" title="Enregistrer">
+                            <i data-lucide="check" class="w-4 h-4 stroke-[2.5]"></i>
+                        </button>
+                        <button type="button" onclick="cancelEditingProgramName()" class="p-2 rounded-xl bg-zinc-800 text-zinc-400 hover:text-white active:scale-95 transition" title="Annuler">
+                            <i data-lucide="x" class="w-4 h-4"></i>
+                        </button>
+                    </div>
                     <p id="program-split-badge" class="text-xs text-emerald-400 font-semibold mt-0.5">Split personnalisé</p>
                 </div>
-                <button type="button" onclick="toggleGeneratorPanel()" class="px-3.5 py-2 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-xs font-bold flex items-center gap-1.5 active:scale-95 transition">
-                    <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Recréer (IA)
-                </button>
-            </div>
-
-            <div id="ai-generator-panel" class="hidden bg-zinc-900 border border-emerald-500/30 rounded-3xl p-4 space-y-4 shadow-2xl">
-                <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
-                    <div class="flex items-center gap-2">
-                        <div class="w-7 h-7 rounded-lg bg-emerald-500/20 flex items-center justify-center text-emerald-400">
-                            <i data-lucide="cpu" class="w-4 h-4"></i>
-                        </div>
-                        <div>
-                            <h3 class="text-sm font-bold text-white">Générateur IA Local</h3>
-                            <p class="text-[11px] text-zinc-400">Algorithme d'adaptation biomécanique</p>
-                        </div>
-                    </div>
-                    <button type="button" onclick="toggleGeneratorPanel()" class="p-1.5 text-zinc-400 hover:text-white">
-                        <i data-lucide="x" class="w-4 h-4"></i>
-                    </button>
-                </div>
-
-                <div>
-                    <label class="block text-xs font-semibold text-zinc-300 mb-1.5">1. Objectif principal</label>
-                    <div class="grid grid-cols-2 gap-2" id="gen-goal-options">
-                        <button type="button" data-val="hypertrophy" class="gen-opt-btn p-2.5 rounded-xl border text-left text-xs font-bold transition">Prise de masse</button>
-                        <button type="button" data-val="fatloss" class="gen-opt-btn p-2.5 rounded-xl border text-left text-xs font-bold transition">Perte de poids / Sèche</button>
-                        <button type="button" data-val="strength" class="gen-opt-btn p-2.5 rounded-xl border text-left text-xs font-bold transition">Force pure</button>
-                        <button type="button" data-val="fitness" class="gen-opt-btn p-2.5 rounded-xl border text-left text-xs font-bold transition">Remise en forme</button>
-                    </div>
-                </div>
-
-                <div>
-                    <label class="block text-xs font-semibold text-zinc-300 mb-1.5">2. Lieu et Matériel disponible</label>
-                    <div class="grid grid-cols-1 gap-2" id="gen-equip-options">
-                        <button type="button" data-val="gym" class="gen-opt-btn p-2.5 rounded-xl border text-left text-xs font-bold transition">Salle de sport complète (Machines, barres, haltères)</button>
-                        <button type="button" data-val="dumbbells" class="gen-opt-btn p-2.5 rounded-xl border text-left text-xs font-bold transition">Haltères uniquement (Banc / Maison)</button>
-                        <button type="button" data-val="bodyweight" class="gen-opt-btn p-2.5 rounded-xl border text-left text-xs font-bold transition">Poids du corps uniquement (Sans matériel)</button>
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-xs font-semibold text-zinc-300 mb-1.5">3. Niveau</label>
-                        <select id="gen-level" class="w-full bg-zinc-800 border border-zinc-700 rounded-xl px-3 py-2.5 text-xs font-bold text-white focus:outline-none focus:border-emerald-500">
-                            <option value="beginner">Débutant</option>
-                            <option value="intermediate" selected>Intermédiaire</option>
-                            <option value="advanced">Avancé</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-zinc-300 mb-1.5">4. Jours / semaine</label>
-                        <select id="gen-days" class="w-full bg-zinc-800 border border-zinc-700 rounded-xl px-3 py-2.5 text-xs font-bold text-white focus:outline-none focus:border-emerald-500">
-                            <option value="2">2 jours (Full Body)</option>
-                            <option value="3" selected>3 jours (Full Body / PPL)</option>
-                            <option value="4">4 jours (Upper / Lower)</option>
-                            <option value="5">5 jours (UL + PPL)</option>
-                            <option value="6">6 jours (Push Pull Legs)</option>
-                        </select>
-                    </div>
-                </div>
-
-                <button type="button" onclick="generateProgramFromUI()" class="w-full py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-extrabold text-sm shadow-lg shadow-emerald-500/20 active:scale-[0.98] transition flex items-center justify-center gap-2">
-                    <i data-lucide="wand-2" class="w-4 h-4"></i> Générer mon programme sur mesure
-                </button>
             </div>
 
             <div id="program-days-container" class="space-y-4"></div>
@@ -343,11 +415,15 @@
                     <button type="button" onclick="setLibMuscleFilter('Abdos')" data-muscle="Abdos" class="lib-filter-pill px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap bg-zinc-900 text-zinc-400 border border-zinc-800">Abdos</button>
                 </div>
 
-                <div class="flex gap-1.5 overflow-x-auto no-scrollbar" id="lib-equip-filters">
-                    <button type="button" onclick="setLibEquipFilter('ALL')" data-equip="ALL" class="lib-equip-pill px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-zinc-800 text-white">Tout matériel</button>
-                    <button type="button" onclick="setLibEquipFilter('gym')" data-equip="gym" class="lib-equip-pill px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-zinc-900 text-zinc-400">Salle</button>
-                    <button type="button" onclick="setLibEquipFilter('dumbbells')" data-equip="dumbbells" class="lib-equip-pill px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-zinc-900 text-zinc-400">Haltères</button>
-                    <button type="button" onclick="setLibEquipFilter('bodyweight')" data-equip="bodyweight" class="lib-equip-pill px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-zinc-900 text-zinc-400">Poids du corps</button>
+                <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1" id="lib-equip-filters">
+                    <button type="button" onclick="setLibEquipFilter('ALL')" data-equip="ALL" class="lib-equip-pill px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-zinc-800 text-white whitespace-nowrap">Tous</button>
+                    <button type="button" onclick="setLibEquipFilter('barbell')" data-equip="barbell" class="lib-equip-pill px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-zinc-900 text-zinc-400 whitespace-nowrap">Barre</button>
+                    <button type="button" onclick="setLibEquipFilter('dumbbells')" data-equip="dumbbells" class="lib-equip-pill px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-zinc-900 text-zinc-400 whitespace-nowrap">Haltères</button>
+                    <button type="button" onclick="setLibEquipFilter('smith')" data-equip="smith" class="lib-equip-pill px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-zinc-900 text-zinc-400 whitespace-nowrap">Smith Machine</button>
+                    <button type="button" onclick="setLibEquipFilter('machine')" data-equip="machine" class="lib-equip-pill px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-zinc-900 text-zinc-400 whitespace-nowrap">Machine</button>
+                    <button type="button" onclick="setLibEquipFilter('cable')" data-equip="cable" class="lib-equip-pill px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-zinc-900 text-zinc-400 whitespace-nowrap">Poulie</button>
+                    <button type="button" onclick="setLibEquipFilter('bodyweight')" data-equip="bodyweight" class="lib-equip-pill px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-zinc-900 text-zinc-400 whitespace-nowrap">Poids du corps</button>
+                    <button type="button" onclick="setLibEquipFilter('kettlebell')" data-equip="kettlebell" class="lib-equip-pill px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-zinc-900 text-zinc-400 whitespace-nowrap">Kettlebell</button>
                 </div>
             </div>
 
@@ -382,7 +458,7 @@
         <div class="bg-zinc-900 border border-zinc-800 w-full max-w-lg rounded-t-3xl sm:rounded-3xl p-5 max-h-[85vh] overflow-y-auto space-y-4">
             <div class="flex items-start justify-between gap-3">
                 <div>
-                    <div class="flex items-center gap-2 mb-1">
+                    <div class="flex items-center gap-2 mb-1 flex-wrap">
                         <span id="modal-ex-muscle" class="px-2.5 py-0.5 rounded-lg bg-emerald-500/15 text-emerald-400 text-xs font-bold">Muscle</span>
                         <span id="modal-ex-equip" class="px-2.5 py-0.5 rounded-lg bg-zinc-800 text-zinc-300 text-xs font-semibold">Matériel</span>
                     </div>
@@ -391,6 +467,17 @@
                 <button type="button" onclick="closeModal('exercise-detail-modal')" class="p-2 rounded-xl bg-zinc-800 text-zinc-400 hover:text-white">
                     <i data-lucide="x" class="w-5 h-5"></i>
                 </button>
+            </div>
+
+            <div class="bg-zinc-950/80 border border-zinc-800/80 rounded-2xl p-3.5 space-y-2.5">
+                <div>
+                    <div class="text-[10px] font-bold uppercase tracking-wider text-emerald-400 mb-1">Muscles principaux sollicités</div>
+                    <div id="modal-ex-primary-muscles" class="flex flex-wrap gap-1.5"></div>
+                </div>
+                <div>
+                    <div class="text-[10px] font-bold uppercase tracking-wider text-zinc-400 mb-1">Muscles secondaires & stabilisateurs</div>
+                    <div id="modal-ex-secondary-muscles" class="flex flex-wrap gap-1.5"></div>
+                </div>
             </div>
 
             <div class="bg-zinc-950/70 border border-zinc-800/80 rounded-2xl p-3.5 space-y-2">
@@ -410,6 +497,62 @@
             <div class="flex items-center justify-between pt-2 border-t border-zinc-800 text-xs text-zinc-400">
                 <span>Record personnel (PR) :</span>
                 <span id="modal-ex-pr" class="font-extrabold text-white">Aucune donnée</span>
+            </div>
+        </div>
+    </div>
+
+    <div id="track-exercise-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="bg-zinc-900 border border-zinc-800 w-full max-w-lg rounded-t-3xl sm:rounded-3xl p-5 max-h-[88vh] flex flex-col space-y-3">
+            <div class="flex items-center justify-between pb-2 border-b border-zinc-800 shrink-0">
+                <div>
+                    <h3 class="text-base font-extrabold text-white">Suivre la progression d'un exercice</h3>
+                    <p class="text-xs text-zinc-400">Choisis un exercice et note une charge (optionnel)</p>
+                </div>
+                <button type="button" onclick="closeModal('track-exercise-modal')" class="p-2 rounded-xl bg-zinc-800 text-zinc-400 hover:text-white">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="flex gap-1.5 shrink-0">
+                <input type="text" id="track-search-input" oninput="renderTrackExerciseList()" placeholder="Rechercher un exercice..." class="flex-1 bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-500">
+                <select id="track-muscle-filter" onchange="renderTrackExerciseList()" class="bg-zinc-950 border border-zinc-800 rounded-xl px-2.5 py-2 text-xs font-semibold text-zinc-300 focus:outline-none focus:border-emerald-500">
+                    <option value="ALL">Tous muscles</option>
+                    <option value="Pectoraux">Pectoraux</option>
+                    <option value="Dos">Dos</option>
+                    <option value="Jambes">Jambes</option>
+                    <option value="Épaules">Épaules</option>
+                    <option value="Bras">Bras</option>
+                    <option value="Abdos">Abdos</option>
+                </select>
+            </div>
+
+            <div id="track-modal-list" class="flex-1 overflow-y-auto space-y-1.5 pr-1 min-h-[160px]"></div>
+
+            <div id="track-selected-box" class="hidden bg-zinc-950 border border-emerald-500/30 rounded-2xl p-3 space-y-2.5 shrink-0">
+                <div class="flex items-center justify-between">
+                    <div class="min-w-0">
+                        <div class="text-[10px] font-bold uppercase text-emerald-400">Exercice sélectionné</div>
+                        <div id="track-selected-name" class="text-xs font-extrabold text-white truncate">Exercice</div>
+                    </div>
+                    <span id="track-selected-muscle" class="px-2 py-0.5 rounded-md bg-zinc-800 text-zinc-300 text-[10px] font-bold shrink-0">Muscle</span>
+                </div>
+                <div class="grid grid-cols-3 gap-2">
+                    <div>
+                        <label class="block text-[10px] font-semibold text-zinc-400 mb-1">Poids (kg)</label>
+                        <input type="number" step="0.5" min="0" inputmode="decimal" id="track-init-weight" placeholder="Ex: 60" class="w-full bg-zinc-900 border border-zinc-800 rounded-xl py-2 px-2.5 text-center text-xs font-extrabold text-white focus:outline-none focus:border-emerald-500">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-semibold text-zinc-400 mb-1">Répétitions</label>
+                        <input type="number" min="1" inputmode="numeric" id="track-init-reps" value="10" class="w-full bg-zinc-900 border border-zinc-800 rounded-xl py-2 px-2.5 text-center text-xs font-extrabold text-white focus:outline-none focus:border-emerald-500">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-semibold text-zinc-400 mb-1">Date</label>
+                        <input type="date" id="track-init-date" class="w-full bg-zinc-900 border border-zinc-800 rounded-xl py-2 px-1.5 text-center text-[11px] font-bold text-zinc-200 focus:outline-none focus:border-emerald-500">
+                    </div>
+                </div>
+                <button type="button" onclick="confirmTrackExercise()" class="w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-extrabold text-xs flex items-center justify-center gap-1.5 shadow-lg shadow-emerald-500/20 active:scale-95 transition">
+                    <i data-lucide="check" class="w-4 h-4 stroke-[2.5]"></i> Afficher sur le graphique
+                </button>
             </div>
         </div>
     </div>
@@ -531,18 +674,31 @@
 
                     <div class="space-y-2 pb-2.5 border-b border-zinc-800/80">
                         <label class="block text-[11px] font-semibold text-zinc-400">Créer un exercice personnalisé</label>
-                        <div class="flex gap-1.5">
-                            <input type="text" id="editor-custom-ex-name" placeholder="Nom (ex: Hip Thrust Machine)" class="flex-1 min-w-0 bg-zinc-900 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-500">
-                            <select id="editor-custom-ex-muscle" class="bg-zinc-900 border border-zinc-800 rounded-xl px-2 py-2 text-xs font-semibold text-zinc-300 focus:outline-none focus:border-emerald-500">
-                                <option value="Pectoraux">Pecs</option>
-                                <option value="Dos">Dos</option>
-                                <option value="Jambes">Jambes</option>
-                                <option value="Épaules">Épaules</option>
-                                <option value="Bras">Bras</option>
-                                <option value="Abdos">Abdos</option>
-                            </select>
-                            <button type="button" onclick="addCustomExerciseInEditor()" class="px-3 py-2 rounded-xl bg-emerald-500 text-zinc-950 text-xs font-extrabold active:scale-95 transition shrink-0">
-                                Ajouter
+                        <div class="grid grid-cols-1 gap-1.5">
+                            <input type="text" id="editor-custom-ex-name" placeholder="Nom (ex: Développé incliné Smith)" class="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-500">
+                            <div class="grid grid-cols-2 gap-1.5">
+                                <select id="editor-custom-ex-muscle" class="bg-zinc-900 border border-zinc-800 rounded-xl px-2.5 py-2 text-xs font-semibold text-zinc-300 focus:outline-none focus:border-emerald-500">
+                                    <option value="Pectoraux">Pectoraux</option>
+                                    <option value="Dos">Dos</option>
+                                    <option value="Jambes">Jambes</option>
+                                    <option value="Épaules">Épaules</option>
+                                    <option value="Bras">Bras</option>
+                                    <option value="Abdos">Abdos</option>
+                                </select>
+                                <select id="editor-custom-ex-equip" class="bg-zinc-900 border border-zinc-800 rounded-xl px-2.5 py-2 text-xs font-semibold text-zinc-300 focus:outline-none focus:border-emerald-500">
+                                    <option value="smith">Smith Machine</option>
+                                    <option value="barbell">Barre</option>
+                                    <option value="dumbbells">Haltères</option>
+                                    <option value="machine">Machine</option>
+                                    <option value="cable">Poulie</option>
+                                    <option value="bodyweight">Poids du corps</option>
+                                    <option value="kettlebell">Kettlebell</option>
+                                </select>
+                            </div>
+                            <input type="text" id="editor-custom-ex-primary" placeholder="Muscles principaux (ex: Grand pectoral, Deltoïde)" class="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-500">
+                            <input type="text" id="editor-custom-ex-secondary" placeholder="Muscles secondaires (ex: Triceps brachial)" class="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-500">
+                            <button type="button" onclick="addCustomExerciseInEditor()" class="w-full py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-emerald-400 text-xs font-extrabold flex items-center justify-center gap-1.5 transition">
+                                <i data-lucide="plus" class="w-3.5 h-3.5"></i> Créer et ajouter à la séance
                             </button>
                         </div>
                     </div>
@@ -552,7 +708,7 @@
                         <div class="flex gap-1.5">
                             <input type="text" id="editor-lib-search" oninput="renderEditorLibraryPicker()" placeholder="Rechercher..." class="flex-1 bg-zinc-900 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-500">
                             <select id="editor-lib-muscle" onchange="renderEditorLibraryPicker()" class="bg-zinc-900 border border-zinc-800 rounded-xl px-2.5 py-2 text-xs font-semibold text-zinc-300 focus:outline-none focus:border-emerald-500">
-                                <option value="ALL">Tous muscles</option>
+                                <option value="ALL">Tous</option>
                                 <option value="Pectoraux">Pectoraux</option>
                                 <option value="Dos">Dos</option>
                                 <option value="Jambes">Jambes</option>
@@ -577,54 +733,151 @@
         </div>
     </div>
 
+    <div id="coach-chat-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="bg-zinc-900 border border-zinc-800 w-full max-w-lg rounded-t-3xl sm:rounded-3xl p-4 sm:p-5 h-[86vh] sm:h-[80vh] flex flex-col">
+            <div class="flex items-center justify-between pb-3 border-b border-zinc-800 shrink-0">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-emerald-500/20 border border-emerald-500/35 text-emerald-400 flex items-center justify-center">
+                        <i data-lucide="bot" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-base font-extrabold text-white flex items-center gap-1.5">
+                            Coach
+                            <span class="px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-400 text-[9px] font-black uppercase">100% Muscu</span>
+                        </h3>
+                        <p class="text-[11px] text-zinc-400">Spécialiste hypertrophie, biomécanique, récupération & nutrition</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeModal('coach-chat-modal')" class="p-2 rounded-xl bg-zinc-800 text-zinc-400 hover:text-white">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div id="coach-chat-messages" class="flex-1 overflow-y-auto py-3.5 space-y-3 pr-1"></div>
+
+            <div class="flex gap-1.5 overflow-x-auto no-scrollbar py-2 border-t border-zinc-800/70 shrink-0">
+                <button type="button" onclick="sendQuickCoachPrompt('Quels muscles sont prêts à être entraînés aujourd’hui ?')" class="px-2.5 py-1.5 rounded-xl bg-zinc-950 hover:bg-zinc-800 border border-zinc-800 text-[11px] font-semibold text-zinc-300 whitespace-nowrap transition">
+                    Mes muscles prêts ?
+                </button>
+                <button type="button" onclick="sendQuickCoachPrompt('Comment progresser en hypertrophie et surcharge progressive ?')" class="px-2.5 py-1.5 rounded-xl bg-zinc-950 hover:bg-zinc-800 border border-zinc-800 text-[11px] font-semibold text-zinc-300 whitespace-nowrap transition">
+                    Surcharge progressive
+                </button>
+                <button type="button" onclick="sendQuickCoachPrompt('Combien de protéines et calories pour prendre du muscle ?')" class="px-2.5 py-1.5 rounded-xl bg-zinc-950 hover:bg-zinc-800 border border-zinc-800 text-[11px] font-semibold text-zinc-300 whitespace-nowrap transition">
+                    Protéines & Prise de masse
+                </button>
+                <button type="button" onclick="sendQuickCoachPrompt('Meilleurs exercices Smith Machine pour les pectoraux et jambes ?')" class="px-2.5 py-1.5 rounded-xl bg-zinc-950 hover:bg-zinc-800 border border-zinc-800 text-[11px] font-semibold text-zinc-300 whitespace-nowrap transition">
+                    Exercices Smith Machine
+                </button>
+            </div>
+
+            <form onsubmit="handleCoachChatSubmit(event)" class="pt-2 flex items-center gap-2 shrink-0">
+                <input type="text" id="coach-chat-input" placeholder="Pose ta question musculation (ex: douleur épaule, reps, whey...)" autocomplete="off"
+                    class="flex-1 bg-zinc-950 border border-zinc-800 rounded-2xl px-3.5 py-3 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-emerald-500">
+                <button type="submit" class="w-11 h-11 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 flex items-center justify-center shadow-lg shadow-emerald-500/20 active:scale-95 transition shrink-0" title="Envoyer">
+                    <i data-lucide="send" class="w-4 h-4 stroke-[2.5]"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
     <script>
         const EXERCISE_DB = [
-            { id: 'bench_barbell', name: 'Développé Couché Barre', muscle: 'Pectoraux', equip: 'gym', equipLabel: 'Barre / Banc', compound: true, instructions: 'Allongé sur le banc, pieds ancrés au sol, omoplates serrées. Descends la barre contrôlée jusqu’au milieu des pectoraux puis pousse explosivement.', tips: 'Garde les coudes à environ 45° du buste pour protéger tes épaules.' },
-            { id: 'incline_db_press', name: 'Développé Incliné Haltères', muscle: 'Pectoraux', equip: 'dumbbells', equipLabel: 'Haltères', compound: true, instructions: 'Banc incliné à 30°. Pousse les haltères vers le haut en les rapprochant légèrement sans les entrechoquer.', tips: 'Ne règle pas le banc trop haut afin de garder le focus sur le haut des pectoraux.' },
-            { id: 'flat_db_press', name: 'Développé Couché Haltères', muscle: 'Pectoraux', equip: 'dumbbells', equipLabel: 'Haltères', compound: true, instructions: 'Allongé sur un banc plat ou au sol, descends les haltères de manière contrôlée puis repousse.', tips: 'Belle amplitude articulaire et contrôle du mouvement.' },
-            { id: 'cable_fly', name: 'Écartés à la Poulie Vis-à-vis', muscle: 'Pectoraux', equip: 'gym', equipLabel: 'Poulie', compound: false, instructions: 'Debout en fente avant, bras légèrement fléchis, ramène les poignées devant toi en contractant les pectoraux.', tips: 'Garde le même angle de coude sur tout le mouvement.' },
-            { id: 'db_fly', name: 'Écartés Couchés Haltères', muscle: 'Pectoraux', equip: 'dumbbells', equipLabel: 'Haltères', compound: false, instructions: 'Bras semi-fléchis, ouvre les bras sur les côtés en étirant les pectoraux puis ramène.', tips: 'Contrôle la descente sans forcer en fin d’étirement.' },
-            { id: 'pushups', name: 'Pompes Classiques', muscle: 'Pectoraux', equip: 'bodyweight', equipLabel: 'Poids du corps', compound: true, instructions: 'Mains légèrement plus larges que les épaules, corps gainé aligné. Descends la poitrine puis repousse.', tips: 'Gaine abdos et fessiers pour garder le dos aligné.' },
-            { id: 'decline_pushups', name: 'Pompes Pieds Surélevés', muscle: 'Pectoraux', equip: 'bodyweight', equipLabel: 'Poids du corps', compound: true, instructions: 'Pieds surélevés sur un support stable, mains au sol. Descends le haut de la poitrine vers le sol.', tips: 'Accentue le travail du haut des pectoraux.' },
-            { id: 'dips_chest', name: 'Dips Buste Penché', muscle: 'Pectoraux', equip: 'bodyweight', equipLabel: 'Barres parallèles', compound: true, instructions: 'En appui sur barres parallèles, penche légèrement le buste vers l’avant, descends puis remonte.', tips: 'Descends à une amplitude confortable sans douleur aux épaules.' },
+            { id: 'bench_barbell', name: 'Développé Couché Barre', muscle: 'Pectoraux', primaryMuscles: ['Grand pectoral (faisceau sternal)', 'Deltoïde antérieur'], secondaryMuscles: ['Triceps brachial', 'Dentelé antérieur'], equip: 'barbell', equipLabel: 'Barre / Banc', compound: true, instructions: 'Allongé sur le banc, pieds ancrés au sol, omoplates serrées. Descends la barre contrôlée jusqu’au milieu des pectoraux puis pousse explosivement.', tips: 'Garde les coudes à environ 45° du buste pour protéger tes épaules.' },
+            { id: 'incline_barbell_press', name: 'Développé Incliné Barre', muscle: 'Pectoraux', primaryMuscles: ['Grand pectoral (faisceau claviculaire)', 'Deltoïde antérieur'], secondaryMuscles: ['Triceps brachial', 'Dentelé antérieur'], equip: 'barbell', equipLabel: 'Barre / Banc incliné', compound: true, instructions: 'Banc réglé à 30°, descends la barre vers le haut de la poitrine (clavicules) puis repousse en ligne droite.', tips: 'Garde les omoplates fixées contre le banc.' },
+            { id: 'decline_barbell_press', name: 'Développé Décliné Barre', muscle: 'Pectoraux', primaryMuscles: ['Grand pectoral (faisceau abdominal / bas)'], secondaryMuscles: ['Triceps brachial', 'Deltoïde antérieur'], equip: 'barbell', equipLabel: 'Barre / Banc décliné', compound: true, instructions: 'Jambes calées sur le banc décliné, descends la barre vers le bas des pectoraux puis repousse.', tips: 'Utilise un pareur ou des sécurités.' },
+            { id: 'smith_flat_bench', name: 'Développé Couché Smith Machine', muscle: 'Pectoraux', primaryMuscles: ['Grand pectoral (faisceau sternal)'], secondaryMuscles: ['Deltoïde antérieur', 'Triceps brachial'], equip: 'smith', equipLabel: 'Smith Machine', compound: true, instructions: 'Place le banc plat de sorte que la barre guidée descende au milieu des pectoraux. Déverrouille les crochets, descends contrôlé et pousse.', tips: 'La trajectoire guidée permet de te concentrer uniquement sur la contraction des pectoraux.' },
+            { id: 'smith_incline_bench', name: 'Développé Incliné Smith Machine', muscle: 'Pectoraux', primaryMuscles: ['Grand pectoral (faisceau claviculaire / haut)'], secondaryMuscles: ['Deltoïde antérieur', 'Triceps brachial'], equip: 'smith', equipLabel: 'Smith Machine', compound: true, instructions: 'Banc incliné à 30° sous la barre guidée. Aligne la barre avec le haut de la poitrine, descends lentement et repousse sans verrouiller.', tips: 'Idéal pour isoler le haut des pectoraux en toute sécurité jusqu’à proximité de l’échec.' },
+            { id: 'smith_decline_bench', name: 'Développé Décliné Smith Machine', muscle: 'Pectoraux', primaryMuscles: ['Grand pectoral (faisceau inférieur)'], secondaryMuscles: ['Triceps brachial', 'Deltoïde antérieur'], equip: 'smith', equipLabel: 'Smith Machine', compound: true, instructions: 'Sur banc décliné aligné sous la Smith Machine, descends la barre vers le bas des pectoraux et repousse.', tips: 'Garde les poignets neutres sous la barre guidée.' },
+            { id: 'incline_db_press', name: 'Développé Incliné Haltères', muscle: 'Pectoraux', primaryMuscles: ['Grand pectoral (faisceau claviculaire)', 'Deltoïde antérieur'], secondaryMuscles: ['Triceps brachial', 'Dentelé antérieur'], equip: 'dumbbells', equipLabel: 'Haltères', compound: true, instructions: 'Banc incliné à 30°. Pousse les haltères vers le haut en les rapprochant légèrement sans les entrechoquer.', tips: 'Ne règle pas le banc trop haut afin de garder le focus sur le haut des pectoraux.' },
+            { id: 'flat_db_press', name: 'Développé Couché Haltères', muscle: 'Pectoraux', primaryMuscles: ['Grand pectoral (faisceau sternal)'], secondaryMuscles: ['Deltoïde antérieur', 'Triceps brachial'], equip: 'dumbbells', equipLabel: 'Haltères', compound: true, instructions: 'Allongé sur un banc plat, descends les haltères de manière contrôlée puis repousse.', tips: 'Belle amplitude articulaire et équilibre gauche/droite.' },
+            { id: 'chest_press_machine', name: 'Développé Assis Machine Convergente', muscle: 'Pectoraux', primaryMuscles: ['Grand pectoral (ensemble)'], secondaryMuscles: ['Deltoïde antérieur', 'Triceps brachial'], equip: 'machine', equipLabel: 'Machine guidée', compound: true, instructions: 'Règle le siège pour avoir les poignées à hauteur du milieu de la poitrine, pousse en resserrant les pectoraux.', tips: 'Garde les épaules basses et collées au dossier.' },
+            { id: 'pec_deck_fly', name: 'Pec Deck / Butterfly Machine', muscle: 'Pectoraux', primaryMuscles: ['Grand pectoral (faisceau sternal et interne)'], secondaryMuscles: ['Deltoïde antérieur', 'Biceps brachial (chef court)'], equip: 'machine', equipLabel: 'Machine', compound: false, instructions: 'Assis dos plaqué, rapproche les bras devant toi en gardant les coudes légèrement fléchis.', tips: 'Marque une pause de 1 seconde en contraction maximale.' },
+            { id: 'cable_fly', name: 'Écartés à la Poulie Vis-à-vis', muscle: 'Pectoraux', primaryMuscles: ['Grand pectoral (faisceau sternal)'], secondaryMuscles: ['Deltoïde antérieur', 'Dentelé antérieur'], equip: 'cable', equipLabel: 'Poulie', compound: false, instructions: 'Debout en fente avant, bras légèrement fléchis, ramène les poignées devant toi en contractant les pectoraux.', tips: 'Garde le même angle de coude sur tout le mouvement.' },
+            { id: 'cable_low_to_high_fly', name: 'Écartés Poulie Basse (Haut des Pecs)', muscle: 'Pectoraux', primaryMuscles: ['Grand pectoral (faisceau claviculaire)'], secondaryMuscles: ['Deltoïde antérieur', 'Biceps brachial'], equip: 'cable', equipLabel: 'Poulie basse', compound: false, instructions: 'Poulies réglées en bas, remonte les poignées en arc de cercle jusqu’à hauteur du menton.', tips: 'Concentre-toi sur le rapprochement des coudes.' },
+            { id: 'db_fly', name: 'Écartés Couchés Haltères', muscle: 'Pectoraux', primaryMuscles: ['Grand pectoral (faisceau sternal)'], secondaryMuscles: ['Deltoïde antérieur', 'Biceps brachial'], equip: 'dumbbells', equipLabel: 'Haltères', compound: false, instructions: 'Bras semi-fléchis, ouvre les bras sur les côtés en étirant les pectoraux puis ramène.', tips: 'Contrôle la descente sans forcer en fin d’étirement.' },
+            { id: 'pushups', name: 'Pompes Classiques', muscle: 'Pectoraux', primaryMuscles: ['Grand pectoral', 'Deltoïde antérieur'], secondaryMuscles: ['Triceps brachial', 'Grand droit de l’abdomen'], equip: 'bodyweight', equipLabel: 'Poids du corps', compound: true, instructions: 'Mains légèrement plus larges que les épaules, corps gainé aligné. Descends la poitrine puis repousse.', tips: 'Gaine abdos et fessiers pour garder le dos aligné.' },
+            { id: 'decline_pushups', name: 'Pompes Pieds Surélevés', muscle: 'Pectoraux', primaryMuscles: ['Grand pectoral (faisceau claviculaire)', 'Deltoïde antérieur'], secondaryMuscles: ['Triceps brachial', 'Sangle abdominale'], equip: 'bodyweight', equipLabel: 'Poids du corps', compound: true, instructions: 'Pieds surélevés sur un banc, mains au sol. Descends le haut de la poitrine vers le sol.', tips: 'Accentue le travail du haut des pectoraux.' },
+            { id: 'dips_chest', name: 'Dips Buste Penché', muscle: 'Pectoraux', primaryMuscles: ['Grand pectoral (faisceau inférieur)', 'Triceps brachial'], secondaryMuscles: ['Deltoïde antérieur', 'Grand dorsal'], equip: 'bodyweight', equipLabel: 'Barres parallèles', compound: true, instructions: 'En appui sur barres parallèles, penche légèrement le buste vers l’avant, descends puis remonte.', tips: 'Descends à une amplitude confortable sans douleur aux épaules.' },
 
-            { id: 'lat_pulldown', name: 'Tirage Vertical Poulie Haute', muscle: 'Dos', equip: 'gym', equipLabel: 'Poulie', compound: true, instructions: 'Tire la barre vers le haut de la poitrine en abaissant les épaules et en serrant les omoplates.', tips: 'Tire avec les coudes vers le bas plutôt qu’avec les bras.' },
-            { id: 'barbell_row', name: 'Rowing Barre Buste Penché', muscle: 'Dos', equip: 'gym', equipLabel: 'Barre', compound: true, instructions: 'Buste incliné, dos plat, tire la barre vers le bas du sternum ou le nombril.', tips: 'Évite les à-coups du buste pour garder le travail sur le dos.' },
-            { id: 'seated_cable_row', name: 'Tirage Horizontal Poulie Basse', muscle: 'Dos', equip: 'gym', equipLabel: 'Poulie', compound: true, instructions: 'Assis, dos droit, tire la poignée vers le buste en resserrant les omoplates.', tips: 'Contrôle bien le retour sans arrondir le bas du dos.' },
-            { id: 'one_arm_db_row', name: 'Rowing Unilatéral Haltère', muscle: 'Dos', equip: 'dumbbells', equipLabel: 'Haltères', compound: true, instructions: 'Appui stable sur un banc, tire l’haltère vers la hanche en gardant le coude proche du corps.', tips: 'Cherche l’étirement en bas et la contraction en haut.' },
-            { id: 'db_bent_row', name: 'Rowing Deux Haltères Buste Penché', muscle: 'Dos', equip: 'dumbbells', equipLabel: 'Haltères', compound: true, instructions: 'Buste penché, dos droit, tire les haltères vers les hanches.', tips: 'Marque une courte pause en position haute.' },
-            { id: 'pullups', name: 'Tractions Pronation', muscle: 'Dos', equip: 'bodyweight', equipLabel: 'Barre fixe', compound: true, instructions: 'Mains largeur d’épaules ou un peu plus large, tire la poitrine vers la barre puis redescends contrôlé.', tips: 'Garde le corps gainé sans balancer.' },
-            { id: 'australian_pullups', name: 'Tractions Australiennes', muscle: 'Dos', equip: 'bodyweight', equipLabel: 'Poids du corps', compound: true, instructions: 'Corps incliné gainé sous une barre basse ou support solide, tire la poitrine vers le support.', tips: 'Avance ou recule les pieds pour ajuster la difficulté.' },
-            { id: 'superman_pull', name: 'Extensions Dorsales au Sol', muscle: 'Dos', equip: 'bodyweight', equipLabel: 'Poids du corps', compound: false, instructions: 'Allongé sur le ventre, décolle légèrement le buste et tire les coudes vers les côtes.', tips: 'Mouvement lent et contrôlé pour le haut du dos.' },
+            { id: 'lat_pulldown', name: 'Tirage Vertical Poulie Haute', muscle: 'Dos', primaryMuscles: ['Grand dorsal', 'Grand rond'], secondaryMuscles: ['Trapèzes moyens/inférieurs', 'Biceps brachial', 'Rhomboïdes'], equip: 'cable', equipLabel: 'Poulie haute', compound: true, instructions: 'Tire la barre vers le haut de la poitrine en abaissant les épaules et en serrant les omoplates.', tips: 'Tire avec les coudes vers le bas plutôt qu’avec les bras.' },
+            { id: 'close_grip_pulldown', name: 'Tirage Vertical Prise Serrée Neutre', muscle: 'Dos', primaryMuscles: ['Grand dorsal (fibres basses)'], secondaryMuscles: ['Brachial', 'Biceps brachial', 'Rhomboïdes'], equip: 'cable', equipLabel: 'Poulie haute', compound: true, instructions: 'Avec une poignée serrée neutre, tire vers le sternum en sortant la poitrine.', tips: 'Très bon étirement du grand dorsal en haut.' },
+            { id: 'barbell_row', name: 'Rowing Barre Buste Penché', muscle: 'Dos', primaryMuscles: ['Grand dorsal', 'Trapèzes moyens', 'Rhomboïdes'], secondaryMuscles: ['Deltoïde postérieur', 'Biceps brachial', 'Érecteurs du rachis'], equip: 'barbell', equipLabel: 'Barre', compound: true, instructions: 'Buste incliné à 45°, dos plat, tire la barre vers le bas du sternum ou le nombril.', tips: 'Évite les à-coups du buste pour garder le travail sur le dos.' },
+            { id: 'smith_bent_row', name: 'Rowing Buste Penché Smith Machine', muscle: 'Dos', primaryMuscles: ['Grand dorsal', 'Rhomboïdes', 'Trapèzes moyens'], secondaryMuscles: ['Deltoïde postérieur', 'Biceps brachial', 'Lombaires'], equip: 'smith', equipLabel: 'Smith Machine', compound: true, instructions: 'Buste penché sous la barre guidée, tire la barre vers le bas des abdos en serrant fort les omoplates.', tips: 'La barre guidée supprime le balancier et maximise le recrutement du dos.' },
+            { id: 't_bar_row', name: 'Rowing T-Bar / Landmine', muscle: 'Dos', primaryMuscles: ['Trapèzes moyens', 'Rhomboïdes', 'Grand dorsal'], secondaryMuscles: ['Deltoïde postérieur', 'Biceps brachial', 'Érecteurs du rachis'], equip: 'barbell', equipLabel: 'Barre T-Bar', compound: true, instructions: 'Buste penché stable, tire la poignée vers la poitrine en resserrant les omoplates.', tips: 'Garde le bas du dos neutre et gainé.' },
+            { id: 'seated_cable_row', name: 'Tirage Horizontal Poulie Basse', muscle: 'Dos', primaryMuscles: ['Rhomboïdes', 'Trapèzes moyens', 'Grand dorsal'], secondaryMuscles: ['Deltoïde postérieur', 'Biceps brachial'], equip: 'cable', equipLabel: 'Poulie basse', compound: true, instructions: 'Assis, dos droit, tire la poignée vers le buste en resserrant les omoplates.', tips: 'Contrôle bien le retour sans arrondir le bas du dos.' },
+            { id: 'machine_row', name: 'Rowing Assis Machine', muscle: 'Dos', primaryMuscles: ['Grand dorsal', 'Trapèzes moyens', 'Rhomboïdes'], secondaryMuscles: ['Deltoïde postérieur', 'Biceps brachial'], equip: 'machine', equipLabel: 'Machine', compound: true, instructions: 'Poitrine appuyée contre le coussin, tire les poignées vers l’arrière en contractant le milieu du dos.', tips: 'L’appui thoracique protège les lombaires.' },
+            { id: 'straight_arm_pulldown', name: 'Pull-over Poulie Haute Bras Tendus', muscle: 'Dos', primaryMuscles: ['Grand dorsal', 'Grand rond'], secondaryMuscles: ['Longue portion du triceps', 'Grand pectoral'], equip: 'cable', equipLabel: 'Poulie haute', compound: false, instructions: 'Bras quasi tendus, abaisse la barre jusqu’aux cuisses en contractant les dorsaux.', tips: 'Isole le grand dorsal sans fatiguer les biceps.' },
+            { id: 'one_arm_db_row', name: 'Rowing Unilatéral Haltère', muscle: 'Dos', primaryMuscles: ['Grand dorsal', 'Grand rond'], secondaryMuscles: ['Rhomboïdes', 'Trapèzes moyens', 'Biceps brachial'], equip: 'dumbbells', equipLabel: 'Haltères', compound: true, instructions: 'Appui stable sur un banc, tire l’haltère vers la hanche en gardant le coude proche du corps.', tips: 'Cherche l’étirement en bas et la contraction en haut.' },
+            { id: 'db_bent_row', name: 'Rowing Deux Haltères Buste Penché', muscle: 'Dos', primaryMuscles: ['Grand dorsal', 'Rhomboïdes', 'Trapèzes'], secondaryMuscles: ['Deltoïde postérieur', 'Biceps brachial'], equip: 'dumbbells', equipLabel: 'Haltères', compound: true, instructions: 'Buste penché, dos droit, tire les haltères vers les hanches.', tips: 'Marque une courte pause en position haute.' },
+            { id: 'kb_gorilla_row', name: 'Gorilla Row Kettlebell', muscle: 'Dos', primaryMuscles: ['Grand dorsal', 'Trapèzes moyens', 'Rhomboïdes'], secondaryMuscles: ['Ischio-jambiers', 'Érecteurs du rachis', 'Biceps'], equip: 'kettlebell', equipLabel: 'Kettlebell', compound: true, instructions: 'En position de squat partiel, tire alternativement chaque kettlebell depuis le sol vers les côtes.', tips: 'Garde les hanches basses et le dos plat.' },
+            { id: 'pullups', name: 'Tractions Pronation', muscle: 'Dos', primaryMuscles: ['Grand dorsal', 'Grand rond'], secondaryMuscles: ['Biceps brachial', 'Trapèzes inférieurs', 'Rhomboïdes'], equip: 'bodyweight', equipLabel: 'Barre fixe', compound: true, instructions: 'Mains un peu plus larges que les épaules, tire la poitrine vers la barre puis redescends contrôlé.', tips: 'Garde le corps gainé sans balancer.' },
+            { id: 'chin_ups', name: 'Tractions Supination', muscle: 'Dos', primaryMuscles: ['Grand dorsal', 'Biceps brachial'], secondaryMuscles: ['Grand rond', 'Rhomboïdes', 'Avant-bras'], equip: 'bodyweight', equipLabel: 'Barre fixe', compound: true, instructions: 'Paumes vers toi largeur d’épaules, monte le menton au-dessus de la barre.', tips: 'Forte synergie entre dorsaux et biceps.' },
+            { id: 'australian_pullups', name: 'Tractions Australiennes', muscle: 'Dos', primaryMuscles: ['Rhomboïdes', 'Trapèzes moyens', 'Grand dorsal'], secondaryMuscles: ['Deltoïde postérieur', 'Biceps brachial'], equip: 'bodyweight', equipLabel: 'Poids du corps', compound: true, instructions: 'Corps incliné gainé sous une barre basse, tire la poitrine vers la barre.', tips: 'Avance ou recule les pieds pour ajuster la difficulté.' },
 
-            { id: 'barbell_squat', name: 'Squat Barre (Back Squat)', muscle: 'Jambes', equip: 'gym', equipLabel: 'Barre / Rack', compound: true, instructions: 'Barre stable sur les trapèzes, pieds largeur d’épaules. Descends contrôlé puis pousse sur les pieds.', tips: 'Garde les genoux dans l’axe des pieds et le buste tonique.' },
-            { id: 'leg_press', name: 'Presse à Cuisses Inclinée', muscle: 'Jambes', equip: 'gym', equipLabel: 'Machine', compound: true, instructions: 'Dos plaqué, descends la charge de façon contrôlée puis pousse sans verrouiller violemment les genoux.', tips: 'Ne décolle pas le bassin du siège en bas du mouvement.' },
-            { id: 'romanian_deadlift', name: 'Soulevé de Terre Roumain (RDL)', muscle: 'Jambes', equip: 'gym', equipLabel: 'Barre / Haltères', compound: true, instructions: 'Genoux légèrement fléchis, recule les hanches en gardant le dos droit jusqu’à sentir l’étirement des ischios.', tips: 'Garde la charge proche des jambes tout le long.' },
-            { id: 'leg_curl', name: 'Leg Curl Machine', muscle: 'Jambes', equip: 'gym', equipLabel: 'Machine', compound: false, instructions: 'Fléchis les genoux pour ramener le boudin vers l’arrière, puis freine la descente.', tips: 'Évite de décoller les hanches du coussin.' },
-            { id: 'goblet_squat', name: 'Goblet Squat Haltère', muscle: 'Jambes', equip: 'dumbbells', equipLabel: 'Haltères', compound: true, instructions: 'Tiens un haltère contre la poitrine, descends en squat en gardant le buste droit.', tips: 'Très pratique pour travailler l’amplitude et la posture.' },
-            { id: 'db_lunges', name: 'Fentes Haltères', muscle: 'Jambes', equip: 'dumbbells', equipLabel: 'Haltères', compound: true, instructions: 'Fais un pas en avant ou en arrière, fléchis les genoux de façon contrôlée puis repousse.', tips: 'Garde le tronc stable et l’appui ferme.' },
-            { id: 'bulgarian_split_squat', name: 'Squat Bulgare', muscle: 'Jambes', equip: 'bodyweight', equipLabel: 'Poids du corps / Haltères', compound: true, instructions: 'Pied arrière surélevé, descends le genou arrière vers le sol en contrôlant la jambe avant.', tips: 'Prends le temps de trouver ton équilibre avant d’accélérer.' },
-            { id: 'glute_bridge', name: 'Pont Fessier / Hip Thrust au Sol', muscle: 'Jambes', equip: 'bodyweight', equipLabel: 'Poids du corps', compound: false, instructions: 'Allongé sur le dos, pieds au sol, pousse le bassin vers le haut et contracte les fessiers.', tips: 'Marque une pause d’une seconde en haut.' },
-            { id: 'standing_calf_raise', name: 'Extensions Mollets Debout', muscle: 'Jambes', equip: 'bodyweight', equipLabel: 'Poids du corps / Haltères', compound: false, instructions: 'Monte sur la pointe des pieds le plus haut possible, marque une pause puis redescends.', tips: 'Évite les rebonds rapides en bas.' },
+            { id: 'barbell_squat', name: 'Squat Barre (Back Squat)', muscle: 'Jambes', primaryMuscles: ['Quadriceps', 'Grand fessier'], secondaryMuscles: ['Adducteurs', 'Ischio-jambiers', 'Érecteurs du rachis'], equip: 'barbell', equipLabel: 'Barre / Rack', compound: true, instructions: 'Barre stable sur les trapèzes, pieds largeur d’épaules. Descends contrôlé puis pousse sur les pieds.', tips: 'Garde les genoux dans l’axe des pieds et le buste tonique.' },
+            { id: 'front_squat_barbell', name: 'Front Squat Barre', muscle: 'Jambes', primaryMuscles: ['Quadriceps (vaste interne et droit fémoral)'], secondaryMuscles: ['Grand fessier', 'Sangle abdominale', 'Haut du dos'], equip: 'barbell', equipLabel: 'Barre / Rack', compound: true, instructions: 'Barre posée sur l’avant des épaules, coudes hauts, descends le buste vertical.', tips: 'Accentue fortement le travail des quadriceps.' },
+            { id: 'smith_squat', name: 'Squat Smith Machine', muscle: 'Jambes', primaryMuscles: ['Quadriceps', 'Grand fessier'], secondaryMuscles: ['Adducteurs', 'Ischio-jambiers'], equip: 'smith', equipLabel: 'Smith Machine', compound: true, instructions: 'Place les pieds légèrement en avant de la barre guidée pour garder le buste droit, descends profondément et remonte.', tips: 'Avancer légèrement les pieds permet de cibler encore plus les quadriceps et fessiers.' },
+            { id: 'smith_bulgarian_squat', name: 'Squat Bulgare Smith Machine', muscle: 'Jambes', primaryMuscles: ['Quadriceps', 'Grand fessier'], secondaryMuscles: ['Moyen fessier', 'Ischio-jambiers'], equip: 'smith', equipLabel: 'Smith Machine', compound: true, instructions: 'Pied arrière posé sur un banc derrière toi, barre guidée sur les trapèzes. Descends contrôlé sur la jambe avant.', tips: 'La stabilité de la Smith Machine te permet de charger lourd sans perdre l’équilibre.' },
+            { id: 'smith_reverse_lunge', name: 'Fentes Arrière Smith Machine', muscle: 'Jambes', primaryMuscles: ['Grand fessier', 'Quadriceps'], secondaryMuscles: ['Ischio-jambiers', 'Moyen fessier'], equip: 'smith', equipLabel: 'Smith Machine', compound: true, instructions: 'Recule un pied en fente arrière sous la barre guidée jusqu’à frôler le sol avec le genou, puis pousse sur le talon avant.', tips: 'Trajectoire ultra stable pour cibler les fessiers et quadriceps.' },
+            { id: 'smith_rdl', name: 'Soulevé de Terre Jambes Tendues Smith Machine', muscle: 'Jambes', primaryMuscles: ['Ischio-jambiers', 'Grand fessier'], secondaryMuscles: ['Érecteurs du rachis', 'Avant-bras'], equip: 'smith', equipLabel: 'Smith Machine', compound: true, instructions: 'Genoux déverrouillés, pousse les hanches vers l’arrière en faisant glisser la barre guidée le long des cuisses.', tips: 'Stoppe la descente dès que ton bassin ne recule plus pour garder la tension sur les ischios.' },
+            { id: 'smith_hip_thrust', name: 'Hip Thrust Smith Machine', muscle: 'Jambes', primaryMuscles: ['Grand fessier'], secondaryMuscles: ['Ischio-jambiers', 'Quadriceps'], equip: 'smith', equipLabel: 'Smith Machine', compound: true, instructions: 'Haut du dos appuyé sur un banc, coussin sur le bassin sous la barre guidée. Pousse les hanches vers le haut en contractant les fessiers.', tips: 'Rétroverse légèrement le bassin en haut et maintiens 1 seconde.' },
+            { id: 'smith_calf_raise', name: 'Extensions Mollets Debout Smith Machine', muscle: 'Jambes', primaryMuscles: ['Gastrocnémiens (mollets)'], secondaryMuscles: ['Soléaire'], equip: 'smith', equipLabel: 'Smith Machine', compound: false, instructions: 'Avant-pieds sur une cale sous la barre guidée, étire les talons vers le bas puis monte sur la pointe des pieds.', tips: 'Marque une pause en bas et en haut pour éviter l’effet rebond.' },
+            { id: 'leg_press', name: 'Presse à Cuisses Inclinée', muscle: 'Jambes', primaryMuscles: ['Quadriceps', 'Grand fessier'], secondaryMuscles: ['Adducteurs', 'Ischio-jambiers'], equip: 'machine', equipLabel: 'Machine', compound: true, instructions: 'Dos plaqué, descends la charge de façon contrôlée puis pousse sans verrouiller violemment les genoux.', tips: 'Ne décolle pas le bassin du siège en bas du mouvement.' },
+            { id: 'hack_squat_machine', name: 'Hack Squat Machine', muscle: 'Jambes', primaryMuscles: ['Quadriceps'], secondaryMuscles: ['Grand fessier', 'Adducteurs'], equip: 'machine', equipLabel: 'Machine', compound: true, instructions: 'Épaules calées sous les coussins, dos plaqué, descends en flexion complète puis repousse.', tips: 'Place les pieds un peu bas sur la plateforme pour cibler les quadriceps.' },
+            { id: 'leg_extension', name: 'Leg Extension Machine', muscle: 'Jambes', primaryMuscles: ['Quadriceps (droit fémoral, vastes)'], secondaryMuscles: [], equip: 'machine', equipLabel: 'Machine', compound: false, instructions: 'Assis, tends les jambes jusqu’à contraction complète des quadriceps puis retiens la descente.', tips: 'Contrôle la phase négative sur 2 secondes.' },
+            { id: 'romanian_deadlift', name: 'Soulevé de Terre Roumain (RDL)', muscle: 'Jambes', primaryMuscles: ['Ischio-jambiers', 'Grand fessier'], secondaryMuscles: ['Érecteurs du rachis', 'Trapèzes', 'Avant-bras'], equip: 'barbell', equipLabel: 'Barre', compound: true, instructions: 'Genoux légèrement fléchis, recule les hanches en gardant le dos droit jusqu’à sentir l’étirement des ischios.', tips: 'Garde la barre collée aux jambes tout le long.' },
+            { id: 'hip_thrust_barbell', name: 'Hip Thrust Barre', muscle: 'Jambes', primaryMuscles: ['Grand fessier'], secondaryMuscles: ['Ischio-jambiers', 'Quadriceps'], equip: 'barbell', equipLabel: 'Barre / Banc', compound: true, instructions: 'Omoplates sur le banc, barre sur les hanches, pousse le bassin vers le plafond jusqu’à aligner tronc et cuisses.', tips: 'Garde le menton rentré et les tibias verticaux en haut.' },
+            { id: 'leg_curl', name: 'Leg Curl Allongé / Assis Machine', muscle: 'Jambes', primaryMuscles: ['Ischio-jambiers'], secondaryMuscles: ['Gastrocnémiens (mollets)'], equip: 'machine', equipLabel: 'Machine', compound: false, instructions: 'Fléchis les genoux pour ramener le boudin vers l’arrière, puis freine la descente.', tips: 'Évite de décoller les hanches du coussin.' },
+            { id: 'adductor_machine', name: 'Machine Adducteurs', muscle: 'Jambes', primaryMuscles: ['Grand adducteur', 'Long adducteur', 'Gracile'], secondaryMuscles: ['Pectiné'], equip: 'machine', equipLabel: 'Machine', compound: false, instructions: 'Resserre les cuisses de façon fluide et contrôlée, puis ouvre lentement.', tips: 'Ne relâche pas brutalement les poids.' },
+            { id: 'goblet_squat', name: 'Goblet Squat Haltère', muscle: 'Jambes', primaryMuscles: ['Quadriceps', 'Grand fessier'], secondaryMuscles: ['Adducteurs', 'Sangle abdominale'], equip: 'dumbbells', equipLabel: 'Haltères', compound: true, instructions: 'Tiens un haltère contre la poitrine, descends en squat en gardant le buste droit.', tips: 'Très pratique pour travailler l’amplitude et la posture.' },
+            { id: 'db_lunges', name: 'Fentes Marchées / Sur Place Haltères', muscle: 'Jambes', primaryMuscles: ['Quadriceps', 'Grand fessier'], secondaryMuscles: ['Ischio-jambiers', 'Moyen fessier'], equip: 'dumbbells', equipLabel: 'Haltères', compound: true, instructions: 'Fais un pas en avant ou en arrière, fléchis les genoux de façon contrôlée puis repousse.', tips: 'Garde le tronc stable et l’appui ferme.' },
+            { id: 'kb_swing', name: 'Kettlebell Swing', muscle: 'Jambes', primaryMuscles: ['Grand fessier', 'Ischio-jambiers'], secondaryMuscles: ['Érecteurs du rachis', 'Deltoïde antérieur', 'Sangle abdominale'], equip: 'kettlebell', equipLabel: 'Kettlebell', compound: true, instructions: 'Charnière de hanche explosive : projette le kettlebell à hauteur d’épaules grâce à l’extension des hanches.', tips: 'Les bras ne sont que des cordes, la puissance vient des hanches.' },
+            { id: 'bulgarian_split_squat', name: 'Squat Bulgare Poids du Corps / Haltères', muscle: 'Jambes', primaryMuscles: ['Quadriceps', 'Grand fessier'], secondaryMuscles: ['Moyen fessier', 'Ischio-jambiers'], equip: 'bodyweight', equipLabel: 'Poids du corps', compound: true, instructions: 'Pied arrière surélevé, descends le genou arrière vers le sol en contrôlant la jambe avant.', tips: 'Prends le temps de trouver ton équilibre avant d’accélérer.' },
+            { id: 'glute_bridge', name: 'Pont Fessier au Sol', muscle: 'Jambes', primaryMuscles: ['Grand fessier'], secondaryMuscles: ['Ischio-jambiers', 'Lombaires'], equip: 'bodyweight', equipLabel: 'Poids du corps', compound: false, instructions: 'Allongé sur le dos, pieds au sol, pousse le bassin vers le haut et contracte les fessiers.', tips: 'Marque une pause d’une seconde en haut.' },
+            { id: 'standing_calf_raise', name: 'Extensions Mollets Debout', muscle: 'Jambes', primaryMuscles: ['Gastrocnémiens'], secondaryMuscles: ['Soléaire'], equip: 'bodyweight', equipLabel: 'Poids du corps', compound: false, instructions: 'Monte sur la pointe des pieds le plus haut possible, marque une pause puis redescends.', tips: 'Évite les rebonds rapides en bas.' },
 
-            { id: 'ohp_barbell', name: 'Développé Militaire Barre', muscle: 'Épaules', equip: 'gym', equipLabel: 'Barre', compound: true, instructions: 'Debout ou assis, abdos gainés, pousse la barre au-dessus de la tête puis redescends contrôlé.', tips: 'Garde les côtes rentrées pour protéger le bas du dos.' },
-            { id: 'db_shoulder_press', name: 'Développé Épaules Haltères', muscle: 'Épaules', equip: 'dumbbells', equipLabel: 'Haltères', compound: true, instructions: 'Pousse les haltères vers le haut sans cogner en haut, puis redescends au niveau des épaules.', tips: 'Garde les coudes légèrement en avant du buste.' },
-            { id: 'lateral_raises', name: 'Élévations Latérales Haltères', muscle: 'Épaules', equip: 'dumbbells', equipLabel: 'Haltères', compound: false, instructions: 'Élève les bras sur les côtés jusqu’à hauteur d’épaule avec une légère flexion des coudes.', tips: 'Privilégie le contrôle et la régularité plutôt que la charge lourde.' },
-            { id: 'face_pull', name: 'Face Pull Poulie Haute', muscle: 'Épaules', equip: 'gym', equipLabel: 'Poulie + Corde', compound: false, instructions: 'Tire la corde vers le visage en écartant les mains vers l’arrière des épaules.', tips: 'Excellent pour l’arrière d’épaule et la posture.' },
-            { id: 'rear_delt_fly', name: 'Oiseau Buste Penché Haltères', muscle: 'Épaules', equip: 'dumbbells', equipLabel: 'Haltères', compound: false, instructions: 'Buste penché, élève les haltères sur les côtés en ciblant l’arrière des épaules.', tips: 'Garde le buste fixe sans balancer.' },
-            { id: 'pike_pushups', name: 'Pike Push-ups', muscle: 'Épaules', equip: 'bodyweight', equipLabel: 'Poids du corps', compound: true, instructions: 'Bassin haut en V inversé, fléchis les coudes pour amener le haut de la tête vers le sol entre les mains.', tips: 'Ajuste l’inclinaison selon ton niveau.' },
+            { id: 'ohp_barbell', name: 'Développé Militaire Barre', muscle: 'Épaules', primaryMuscles: ['Deltoïde antérieur', 'Deltoïde latéral'], secondaryMuscles: ['Triceps brachial', 'Trapèzes supérieurs', 'Sangle abdominale'], equip: 'barbell', equipLabel: 'Barre', compound: true, instructions: 'Debout ou assis, abdos gainés, pousse la barre au-dessus de la tête puis redescends contrôlé.', tips: 'Garde les côtes rentrées pour protéger le bas du dos.' },
+            { id: 'smith_seated_ohp', name: 'Développé Militaire Assis Smith Machine', muscle: 'Épaules', primaryMuscles: ['Deltoïde antérieur', 'Deltoïde latéral'], secondaryMuscles: ['Triceps brachial', 'Trapèzes supérieurs'], equip: 'smith', equipLabel: 'Smith Machine', compound: true, instructions: 'Assis sur un banc à dossier quasi vertical (80°), descends la barre guidée devant le visage jusqu’au menton puis repousse.', tips: 'La trajectoire fixe évite de compenser avec le bas du dos.' },
+            { id: 'smith_shrugs', name: 'Shrugs Barre Guidée Smith Machine', muscle: 'Épaules', primaryMuscles: ['Trapèzes supérieurs'], secondaryMuscles: ['Élévateur de la scapula', 'Avant-bras'], equip: 'smith', equipLabel: 'Smith Machine', compound: false, instructions: 'Debout bras tendus tenant la barre guidée devant les cuisses, hausse les épaules verticalement vers les oreilles.', tips: 'Ne fais pas de rotation des épaules, monte et descends droit.' },
+            { id: 'db_shoulder_press', name: 'Développé Épaules Haltères', muscle: 'Épaules', primaryMuscles: ['Deltoïde antérieur', 'Deltoïde latéral'], secondaryMuscles: ['Triceps brachial', 'Trapèzes supérieurs'], equip: 'dumbbells', equipLabel: 'Haltères', compound: true, instructions: 'Pousse les haltères vers le haut sans cogner en haut, puis redescends au niveau des épaules.', tips: 'Garde les coudes légèrement en avant du buste.' },
+            { id: 'arnold_press', name: 'Développé Arnold Haltères', muscle: 'Épaules', primaryMuscles: ['Deltoïde antérieur', 'Deltoïde latéral'], secondaryMuscles: ['Triceps brachial', 'Trapèzes'], equip: 'dumbbells', equipLabel: 'Haltères', compound: true, instructions: 'Démarre paumes vers toi devant les épaules, pivote les poignets en poussant vers le haut.', tips: 'Mouvement fluide sans à-coups.' },
+            { id: 'lateral_raises', name: 'Élévations Latérales Haltères', muscle: 'Épaules', primaryMuscles: ['Deltoïde latéral (faisceau moyen)'], secondaryMuscles: ['Deltoïde antérieur', 'Trapèzes supérieurs'], equip: 'dumbbells', equipLabel: 'Haltères', compound: false, instructions: 'Élève les bras sur les côtés jusqu’à hauteur d’épaule avec une légère flexion des coudes.', tips: 'Privilégie le contrôle et la régularité plutôt que la charge lourde.' },
+            { id: 'cable_lateral_raise', name: 'Élévations Latérales Poulie Basse', muscle: 'Épaules', primaryMuscles: ['Deltoïde latéral (faisceau moyen)'], secondaryMuscles: ['Trapèzes supérieurs', 'Deltoïde antérieur'], equip: 'cable', equipLabel: 'Poulie basse', compound: false, instructions: 'De profil à la poulie basse, élève le bras sur le côté jusqu’à l’horizontale.', tips: 'Tension continue même au début du mouvement.' },
+            { id: 'shoulder_press_machine', name: 'Développé Épaules Machine', muscle: 'Épaules', primaryMuscles: ['Deltoïde antérieur', 'Deltoïde latéral'], secondaryMuscles: ['Triceps brachial', 'Trapèzes'], equip: 'machine', equipLabel: 'Machine', compound: true, instructions: 'Dos calé au dossier, pousse les poignées au-dessus de la tête et retiens la descente.', tips: 'Ne hausse pas les trapèzes en haut du mouvement.' },
+            { id: 'reverse_pec_deck', name: 'Oiseau Machine (Reverse Pec Deck)', muscle: 'Épaules', primaryMuscles: ['Deltoïde postérieur'], secondaryMuscles: ['Rhomboïdes', 'Trapèzes moyens', 'Infra-épineux'], equip: 'machine', equipLabel: 'Machine', compound: false, instructions: 'Poitrine contre le dossier, écarte les bras vers l’arrière en gardant les coudes presque tendus.', tips: 'Évite de serrer trop fort les omoplates pour isoler l’arrière d’épaule.' },
+            { id: 'face_pull', name: 'Face Pull Poulie Haute', muscle: 'Épaules', primaryMuscles: ['Deltoïde postérieur', 'Infra-épineux'], secondaryMuscles: ['Rhomboïdes', 'Trapèzes moyens'], equip: 'cable', equipLabel: 'Poulie + Corde', compound: false, instructions: 'Tire la corde vers le visage en écartant les mains vers l’arrière des épaules.', tips: 'Excellent pour l’arrière d’épaule et la santé de la coiffe des rotateurs.' },
+            { id: 'rear_delt_fly', name: 'Oiseau Buste Penché Haltères', muscle: 'Épaules', primaryMuscles: ['Deltoïde postérieur'], secondaryMuscles: ['Rhomboïdes', 'Trapèzes moyens'], equip: 'dumbbells', equipLabel: 'Haltères', compound: false, instructions: 'Buste penché, élève les haltères sur les côtés en ciblant l’arrière des épaules.', tips: 'Garde le buste fixe sans balancer.' },
+            { id: 'pike_pushups', name: 'Pike Push-ups', muscle: 'Épaules', primaryMuscles: ['Deltoïde antérieur', 'Deltoïde latéral'], secondaryMuscles: ['Triceps brachial', 'Dentelé antérieur'], equip: 'bodyweight', equipLabel: 'Poids du corps', compound: true, instructions: 'Bassin haut en V inversé, fléchis les coudes pour amener le haut de la tête vers le sol entre les mains.', tips: 'Ajuste l’inclinaison selon ton niveau.' },
 
-            { id: 'barbell_curl', name: 'Curl Biceps Barre', muscle: 'Bras', equip: 'gym', equipLabel: 'Barre', compound: false, instructions: 'Coudes près du corps, fléchis les avant-bras pour monter la barre puis redescends lentement.', tips: 'Évite de balancer le buste pour monter la barre.' },
-            { id: 'db_hammer_curl', name: 'Curl Marteau Haltères', muscle: 'Bras', equip: 'dumbbells', equipLabel: 'Haltères', compound: false, instructions: 'Paumes face à face, monte les haltères vers les épaules en gardant les coudes fixes.', tips: 'Travaille le biceps et le brachial.' },
-            { id: 'incline_db_curl', name: 'Curl Incliné Haltères', muscle: 'Bras', equip: 'dumbbells', equipLabel: 'Haltères', compound: false, instructions: 'Sur banc incliné, laisse les bras s’étirer puis fléchis les coudes sans les avancer.', tips: 'Contrôle bien la phase d’étirement.' },
-            { id: 'triceps_pushdown', name: 'Extensions Triceps Poulie Haute', muscle: 'Bras', equip: 'gym', equipLabel: 'Poulie', compound: false, instructions: 'Coudes fixes près des côtes, tends les bras vers le bas puis remonte contrôlé.', tips: 'Ne laisse pas les coudes partir vers l’avant.' },
-            { id: 'overhead_db_triceps', name: 'Extension Triceps Nuque Haltère', muscle: 'Bras', equip: 'dumbbells', equipLabel: 'Haltères', compound: false, instructions: 'Tiens l’haltère à deux mains derrière la tête et tends les bras vers le haut.', tips: 'Garde les coudes orientés vers le haut.' },
-            { id: 'diamond_pushups', name: 'Pompes Diamant', muscle: 'Bras', equip: 'bodyweight', equipLabel: 'Poids du corps', compound: true, instructions: 'Mains rapprochées sous la poitrine, descends en gardant les coudes proches du corps puis repousse.', tips: 'Forte sollicitation des triceps.' },
+            { id: 'barbell_curl', name: 'Curl Biceps Barre', muscle: 'Bras', primaryMuscles: ['Biceps brachial'], secondaryMuscles: ['Brachial', 'Brachio-radial'], equip: 'barbell', equipLabel: 'Barre', compound: false, instructions: 'Coudes près du corps, fléchis les avant-bras pour monter la barre puis redescends lentement.', tips: 'Évite de balancer le buste pour monter la barre.' },
+            { id: 'ez_bar_preacher_curl', name: 'Curl Pupitre Barre EZ', muscle: 'Bras', primaryMuscles: ['Biceps brachial (chef court)', 'Brachial'], secondaryMuscles: ['Brachio-radial'], equip: 'barbell', equipLabel: 'Barre EZ / Pupitre', compound: false, instructions: 'Arrière des bras calé sur le pupitre, monte la barre EZ puis redescends presque jusqu’en bas.', tips: 'Empêche toute triche avec les épaules.' },
+            { id: 'cable_biceps_curl', name: 'Curl Biceps Poulie Basse', muscle: 'Bras', primaryMuscles: ['Biceps brachial'], secondaryMuscles: ['Brachial', 'Brachio-radial'], equip: 'cable', equipLabel: 'Poulie basse', compound: false, instructions: 'Debout face à la poulie basse, fléchis les coudes pour monter la barre ou corde.', tips: 'Tension constante tout au long de la flexion.' },
+            { id: 'db_hammer_curl', name: 'Curl Marteau Haltères', muscle: 'Bras', primaryMuscles: ['Brachial', 'Brachio-radial (avant-bras)'], secondaryMuscles: ['Biceps brachial'], equip: 'dumbbells', equipLabel: 'Haltères', compound: false, instructions: 'Paumes face à face, monte les haltères vers les épaules en gardant les coudes fixes.', tips: 'Donne de l’épaisseur au bras et à l’avant-bras.' },
+            { id: 'incline_db_curl', name: 'Curl Incliné Haltères', muscle: 'Bras', primaryMuscles: ['Biceps brachial (longue portion)'], secondaryMuscles: ['Brachial'], equip: 'dumbbells', equipLabel: 'Haltères', compound: false, instructions: 'Sur banc incliné à 45°, laisse les bras pendre en étirement puis fléchis les coudes sans les avancer.', tips: 'Excellent pour la longue portion du biceps.' },
+            { id: 'smith_close_grip_bench', name: 'Développé Couché Prise Serrée Smith Machine', muscle: 'Bras', primaryMuscles: ['Triceps brachial (3 chefs)'], secondaryMuscles: ['Grand pectoral (interne)', 'Deltoïde antérieur'], equip: 'smith', equipLabel: 'Smith Machine', compound: true, instructions: 'Mains écartées largeur d’épaules sur la barre guidée, descends la barre vers le bas du sternum coudes le long du corps.', tips: 'La barre guidée stabilise le mouvement pour charger lourd sur les triceps.' },
+            { id: 'skull_crushers_barbell', name: 'Barre au Front (Skull Crushers)', muscle: 'Bras', primaryMuscles: ['Triceps brachial (longue portion et chef latéral)'], secondaryMuscles: ['Anconé'], equip: 'barbell', equipLabel: 'Barre EZ / Banc', compound: false, instructions: 'Allongé sur banc, fléchis uniquement les coudes pour amener la barre au-dessus du front puis tends les bras.', tips: 'Garde les coudes pointés vers le plafond.' },
+            { id: 'triceps_pushdown', name: 'Extensions Triceps Poulie Haute', muscle: 'Bras', primaryMuscles: ['Triceps brachial (chef latéral et médial)'], secondaryMuscles: ['Anconé'], equip: 'cable', equipLabel: 'Poulie haute', compound: false, instructions: 'Coudes fixes près des côtes, tends les bras vers le bas puis remonte contrôlé.', tips: 'Ne laisse pas les coudes partir vers l’avant.' },
+            { id: 'cable_overhead_triceps', name: 'Extensions Triceps Corde au-dessus de la Tête', muscle: 'Bras', primaryMuscles: ['Triceps brachial (longue portion)'], secondaryMuscles: ['Anconé'], equip: 'cable', equipLabel: 'Poulie + Corde', compound: false, instructions: 'Dos à la poulie, coudes fléchis au-dessus de la tête, tends les bras vers l’avant/haut.', tips: 'Étire maximalement la longue portion du triceps.' },
+            { id: 'overhead_db_triceps', name: 'Extension Triceps Nuque Haltère', muscle: 'Bras', primaryMuscles: ['Triceps brachial (longue portion)'], secondaryMuscles: ['Anconé'], equip: 'dumbbells', equipLabel: 'Haltères', compound: false, instructions: 'Tiens l’haltère à deux mains derrière la tête et tends les bras vers le haut.', tips: 'Garde les coudes orientés vers le haut.' },
+            { id: 'diamond_pushups', name: 'Pompes Diamant', muscle: 'Bras', primaryMuscles: ['Triceps brachial'], secondaryMuscles: ['Grand pectoral (interne)', 'Deltoïde antérieur'], equip: 'bodyweight', equipLabel: 'Poids du corps', compound: true, instructions: 'Mains rapprochées sous la poitrine, descends en gardant les coudes proches du corps puis repousse.', tips: 'Forte sollicitation des triceps au poids du corps.' },
 
-            { id: 'plank', name: 'Gainage Planche Frontale', muscle: 'Abdos', equip: 'bodyweight', equipLabel: 'Poids du corps', compound: false, instructions: 'En appui sur avant-bras et pointes de pieds, garde le corps aligné et gainé.', tips: 'Respire calmement sans creuser le bas du dos.' },
-            { id: 'hanging_leg_raise', name: 'Relevés de Genoux / Jambes', muscle: 'Abdos', equip: 'bodyweight', equipLabel: 'Barre ou Sol', compound: false, instructions: 'Monte les genoux vers la poitrine en enroulant légèrement le bassin.', tips: 'Contrôle la descente sans balancer.' },
-            { id: 'cable_crunch', name: 'Crunch Poulie Haute', muscle: 'Abdos', equip: 'gym', equipLabel: 'Poulie + Corde', compound: false, instructions: 'Enroule le buste vers le bas en contractant les abdominaux sans reculer les hanches.', tips: 'Le mouvement vient du tronc, pas des bras.' }
+            { id: 'plank', name: 'Gainage Planche Frontale', muscle: 'Abdos', primaryMuscles: ['Transverse de l’abdomen', 'Grand droit de l’abdomen'], secondaryMuscles: ['Obliques', 'Dentelé antérieur'], equip: 'bodyweight', equipLabel: 'Poids du corps', compound: false, instructions: 'En appui sur avant-bras et pointes de pieds, garde le corps aligné et gainé.', tips: 'Respire calmement sans creuser le bas du dos.' },
+            { id: 'hanging_leg_raise', name: 'Relevés de Genoux / Jambes Suspendu', muscle: 'Abdos', primaryMuscles: ['Grand droit de l’abdomen (partie basse)'], secondaryMuscles: ['Ilio-psoas', 'Obliques', 'Avant-bras'], equip: 'bodyweight', equipLabel: 'Barre fixe', compound: false, instructions: 'Monte les genoux ou jambes vers la poitrine en enroulant le bassin vers le haut.', tips: 'Enroule le bassin plutôt que de seulement lever les cuisses.' },
+            { id: 'cable_crunch', name: 'Crunch Poulie Haute à Genoux', muscle: 'Abdos', primaryMuscles: ['Grand droit de l’abdomen'], secondaryMuscles: ['Obliques'], equip: 'cable', equipLabel: 'Poulie + Corde', compound: false, instructions: 'À genoux devant la poulie haute, enroule le buste vers le bas en contractant les abdominaux.', tips: 'Garde les hanches fixes : le mouvement vient de la flexion du tronc.' },
+            { id: 'ab_crunch_machine', name: 'Crunch Machine Abdominaux', muscle: 'Abdos', primaryMuscles: ['Grand droit de l’abdomen'], secondaryMuscles: ['Obliques'], equip: 'machine', equipLabel: 'Machine', compound: false, instructions: 'Assis sur la machine, enroule le haut du buste vers les genoux en expirant.', tips: 'Contrôle le retour pour maintenir la tension.' },
+            { id: 'kb_russian_twist', name: 'Russian Twist Kettlebell', muscle: 'Abdos', primaryMuscles: ['Obliques externes et internes'], secondaryMuscles: ['Grand droit de l’abdomen', 'Transverse'], equip: 'kettlebell', equipLabel: 'Kettlebell', compound: false, instructions: 'Assis buste légèrement incliné, pivote le tronc de gauche à droite en contrôlant le kettlebell.', tips: 'Tourne les épaules et la cage thoracique, pas seulement les bras.' }
         ];
+
+        const EQUIP_LABELS = {
+            barbell: 'Barre',
+            dumbbells: 'Haltères',
+            smith: 'Smith Machine',
+            machine: 'Machine',
+            cable: 'Poulie',
+            bodyweight: 'Poids du corps',
+            kettlebell: 'Kettlebell',
+            custom: 'Personnalisé'
+        };
 
         const STORAGE_KEY = 'apex_coach_local_v1';
 
@@ -641,6 +894,7 @@
                 activeWorkout: null,
                 history: [],
                 exerciseLogs: {},
+                trackedExercises: [],
                 customExercises: []
             };
         }
@@ -651,13 +905,31 @@
         let libEquipFilter = 'ALL';
         let swapContext = null;
         let editorState = null;
+        let selectedTrackExerciseId = null;
         let workoutTimerInterval = null;
         let restTimerInterval = null;
         let restSecondsRemaining = 0;
         let restSecondsTotal = 90;
         let progressChartInstance = null;
         let muscleChartInstance = null;
+        let muscleViewMode = 'fatigue';
+        let selectedBodyMuscleKey = null;
         let resetConfirmTimeout = null;
+
+        const ANATOMICAL_PARTS = {
+            chest: { label: 'Pectoraux', recoveryHours: 48, color: '#BB0B0B' },
+            lats: { label: 'Grand dorsal', recoveryHours: 48, color: '#3b82f6' },
+            traps: { label: 'Trapèzes & Rhomboïdes', recoveryHours: 48, color: '#06b6d4' },
+            shoulders: { label: 'Deltoïdes (Épaules)', recoveryHours: 48, color: '#a855f7' },
+            biceps: { label: 'Biceps brachial', recoveryHours: 36, color: '#ec4899' },
+            triceps: { label: 'Triceps brachial', recoveryHours: 36, color: '#f43f5e' },
+            forearms: { label: 'Avant-bras', recoveryHours: 24, color: '#fb7185' },
+            abs: { label: 'Abdominaux & Gainage', recoveryHours: 24, color: '#ef4444' },
+            quads: { label: 'Quadriceps', recoveryHours: 60, color: '#f59e0b' },
+            hamstrings: { label: 'Ischio-jambiers', recoveryHours: 60, color: '#f97316' },
+            glutes: { label: 'Fessiers', recoveryHours: 60, color: '#dc2626' },
+            calves: { label: 'Mollets', recoveryHours: 36, color: '#84cc16' }
+        };
 
         document.addEventListener('DOMContentLoaded', () => {
             try {
@@ -674,6 +946,13 @@
                 if (!appState.exerciseLogs || typeof appState.exerciseLogs !== 'object') {
                     appState.exerciseLogs = {};
                 }
+                if (!Array.isArray(appState.trackedExercises)) {
+                    appState.trackedExercises = [];
+                }
+                if (!appState.muscleLastTrained || typeof appState.muscleLastTrained !== 'object') {
+                    appState.muscleLastTrained = {};
+                }
+                syncHistoricalMuscleData();
                 if (!appState.program || !Array.isArray(appState.program.days) || appState.program.days.length === 0) {
                     appState.program = buildProgram(appState.profile || {
                         goal: 'hypertrophy',
@@ -704,6 +983,169 @@
                 }
             }
         });
+
+        let coachChatHistory = [];
+
+        function openCoachChatModal() {
+            if (coachChatHistory.length === 0) {
+                coachChatHistory.push({
+                    role: 'bot',
+                    text: 'Salut ! Je suis ton **Coach IA exclusif Musculation**. Pose-moi tes questions sur tes exercices, ta récupération musculaire actuelle, la surcharge progressive, l’exécution technique ou ta nutrition sportive.'
+                });
+            }
+            renderCoachChatMessages();
+            openModal('coach-chat-modal');
+        }
+
+        function sendQuickCoachPrompt(promptText) {
+            const input = document.getElementById('coach-chat-input');
+            if (!input) return;
+            input.value = promptText;
+            handleCoachChatSubmit(new Event('submit'));
+        }
+
+        function handleCoachChatSubmit(event) {
+            if (event) event.preventDefault();
+            const input = document.getElementById('coach-chat-input');
+            if (!input) return;
+            const userText = input.value.trim();
+            if (!userText) return;
+
+            coachChatHistory.push({ role: 'user', text: userText });
+            input.value = '';
+            renderCoachChatMessages();
+
+            const reply = generateFitnessOnlyBotReply(userText);
+            setTimeout(() => {
+                coachChatHistory.push({ role: 'bot', text: reply });
+                renderCoachChatMessages();
+            }, 220);
+        }
+
+        function renderCoachChatMessages() {
+            const container = document.getElementById('coach-chat-messages');
+            if (!container) return;
+            container.innerHTML = coachChatHistory.map(msg => {
+                const formatted = msg.text
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/\*\*(.+?)\*\*/g, '<strong class="text-white font-extrabold">$1</strong>')
+                    .replace(/\n/g, '<br>');
+
+                if (msg.role === 'user') {
+                    return `
+                        <div class="flex justify-end">
+                            <div class="max-w-[82%] bg-emerald-500 text-zinc-950 rounded-2xl rounded-br-sm px-3.5 py-2.5 text-xs font-bold leading-relaxed shadow">
+                                ${formatted}
+                            </div>
+                        </div>
+                    `;
+                }
+                return `
+                    <div class="flex items-start gap-2">
+                        <div class="w-7 h-7 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center shrink-0 mt-0.5">
+                            <i data-lucide="bot" class="w-3.5 h-3.5"></i>
+                        </div>
+                        <div class="max-w-[84%] bg-zinc-950 border border-zinc-800/90 text-zinc-300 rounded-2xl rounded-bl-sm px-3.5 py-2.5 text-xs leading-relaxed">
+                            ${formatted}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            container.scrollTop = container.scrollHeight;
+            if (window.lucide && typeof lucide.createIcons === 'function') {
+                lucide.createIcons();
+            }
+        }
+
+        function generateFitnessOnlyBotReply(rawQuery) {
+            const q = rawQuery.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+
+            const fitnessKeywords = [
+                'muscu', 'muscle', 'musculaire', 'salle', 'gym', 'entrainement', 'seance', 'programme',
+                'exercice', 'exo', 'serie', 'rep', 'repetition', 'poids', 'charge', 'kilo', 'kg', 'pr', 'record',
+                'hypertrophie', 'masse', 'prise de masse', 'seche', 'perte de poids', 'gras', 'force', 'endurance',
+                'pec', 'pectoraux', 'dos', 'dorsal', 'trapeze', 'epaule', 'deltoide', 'biceps', 'triceps', 'bras', 'avant-bras',
+                'jambe', 'quadriceps', 'ischio', 'fessier', 'mollet', 'abdo', 'gainage', 'lombaire',
+                'developpe', 'couche', 'incline', 'decline', 'squat', 'souleve', 'terre', 'rdl', 'rowing', 'tirage',
+                'traction', 'pompe', 'dips', 'curl', 'extension', 'elevation', 'leg press', 'presse', 'smith', 'haltere', 'barre', 'poulie', 'machine', 'kettlebell',
+                'recuperation', 'fatigue', 'courbature', 'repos', 'sommeil', 'blessure', 'douleur', 'tendinite', 'echauffement',
+                'proteine', 'whey', 'creatine', 'calorie', 'glucide', 'lipide', 'nutrition', 'diet', 'diete', 'manger', 'complement',
+                'surcharge', 'progressive', 'echec', 'tempo', 'amplitude', 'volume', 'intensite', 'split', 'push', 'pull', 'legs', 'upper', 'lower', 'full body',
+                'bonjour', 'salut', 'hello', 'merci', 'aide', 'conseil', 'coach'
+            ];
+
+            const isFitnessTopic = fitnessKeywords.some(kw => q.includes(kw));
+            if (!isFitnessTopic) {
+                return 'Je suis un **Coach IA exclusivement dédié à la musculation, au fitness et à la nutrition sportive**. Je ne peux pas répondre aux sujets hors entraînement.\n\nPose-moi plutôt une question sur tes séances, tes exercices (Smith Machine, barre, haltères), ta récupération musculaire ou ton alimentation pour progresser !';
+            }
+
+            if (q.includes('recuperation') || q.includes('fatigue') || q.includes('pret') || q.includes('courbature')) {
+                const fatigued = [];
+                const recovering = [];
+                const fresh = [];
+                Object.keys(ANATOMICAL_PARTS).forEach(k => {
+                    const info = getMuscleFatigueInfo(k);
+                    const label = ANATOMICAL_PARTS[k].label;
+                    if (info.status === 'fatigued') fatigued.push(label);
+                    else if (info.status === 'recovering' || info.status === 'almost') recovering.push(label);
+                    else fresh.push(label);
+                });
+                let msg = '**Analyse de ta récupération actuelle :**\n';
+                if (fatigued.length > 0) msg += `• **Fatigués (<24h) :** ${fatigued.join(', ')}.\n`;
+                if (recovering.length > 0) msg += `• **En récupération :** ${recovering.join(', ')}.\n`;
+                msg += `• **100% prêts à entraîner :** ${fresh.slice(0, 6).join(', ')}${fresh.length > 6 ? '...' : ''}.\n\n`;
+                msg += '**Conseil :** Privilégie les groupes verts/prêts aujourd’hui et vise 7h30 à 9h de sommeil + 1,6 à 2 g de protéines/kg de poids de corps.';
+                return msg;
+            }
+
+            if (q.includes('surcharge') || q.includes('progresser') || q.includes('stagne') || q.includes('plateau')) {
+                return '**La règle d’or de la surcharge progressive :**\n1. **Double progression :** Choisis une fourchette (ex. `8-12 reps`). Garde la même charge jusqu’à valider `12 reps` propres sur toutes tes séries, puis augmente de **+2,5 kg** (ou +1-2 kg aux haltères) et repars à `8 reps`.\n2. **Qualité d’exécution :** Contrôle la phase négative (descente sur 2 secondes) sans élan.\n3. **Proximité de l’échec :** Garde 1 à 2 répétitions en réserve (RIR 1-2) sur les mouvements polyarticulaires.';
+            }
+
+            if (q.includes('proteine') || q.includes('whey') || q.includes('creatine') || q.includes('calorie') || q.includes('nutrition') || q.includes('manger') || q.includes('masse') || q.includes('seche')) {
+                return '**Bases nutritionnelles en musculation :**\n• **Protéines :** Vise **1,6 à 2,2 g par kg de poids de corps** chaque jour (viandes, œufs, poisson, fromage blanc, légumineuses ou whey).\n• **Prise de masse :** Surplus léger de **+250 à +350 kcal/jour** pour prendre du muscle sans accumuler trop de gras.\n• **Sèche / Perte de gras :** Déficit modéré de **-300 à -500 kcal/jour** tout en maintenant tes charges lourdes pour préserver ta masse musculaire.\n• **Créatine monohydrate :** 3 à 5 g/jour (le complément le plus validé scientifiquement pour la force et le volume).';
+            }
+
+            if (q.includes('smith')) {
+                return '**Les atouts de la Smith Machine :**\nLa trajectoire guidée élimine le besoin de stabiliser la barre, ce qui maximise le recrutement du muscle cible jusqu’à proximité de l’échec.\n• **Pectoraux :** Développé incliné à 30° Smith Machine (faisceau claviculaire).\n• **Jambes :** Squat pieds légèrement avancés, Squat Bulgare et Hip Thrust Smith Machine.\n• **Épaules / Bras :** Développé militaire assis et Développé couché prise serrée (triceps).';
+            }
+
+            if (q.includes('pec') || q.includes('pectoraux')) {
+                return '**Construire des pectoraux complets :**\n• **Faisceau claviculaire (haut) :** Développé incliné à 30° (haltères, barre ou Smith Machine) + Écartés poulie basse.\n• **Faisceau sternal (milieu) :** Développé couché barre/haltères ou presse convergente.\n• **Isolation :** Pec Deck ou vis-à-vis à la poulie avec 1 seconde de contraction en fin de mouvement.\n• **Volume idéal :** 10 à 16 séries effectives par semaine réparties sur 2 séances.';
+            }
+
+            if (q.includes('dos') || q.includes('dorsal') || q.includes('traction') || q.includes('rowing')) {
+                return '**Développer le dos (largeur & épaisseur) :**\n• **Largeur (Grand dorsal) :** Tirage vertical poulie haute (prise largeur d’épaules ou neutre serrée) ou Tractions, en tirant les coudes vers les hanches.\n• **Épaisseur (Trapèzes moyens & Rhomboïdes) :** Rowing barre, Rowing Smith Machine ou Tirage horizontal poulie basse en resserrant les omoplates.\n• **Astuce :** Utilise des sangles de tirage sur les séries lourdes si tes avant-bras lâchent avant ton dos.';
+            }
+
+            if (q.includes('jambe') || q.includes('quadriceps') || q.includes('ischio') || q.includes('fessier') || q.includes('squat')) {
+                return '**Séance Jambes équilibrée :**\n• **Quadriceps :** Squat barre ou Smith Machine, Presse à cuisses inclinée, Hack Squat et Leg Extension.\n• **Ischio-jambiers :** Soulevé de terre roumain (RDL) pour l’étirement + Leg Curl assis/allongé.\n• **Fessiers :** Hip Thrust (barre ou Smith Machine) et Squat Bulgare.\n• **Mollets :** Extensions debout avec pause de 2 secondes en bas pour supprimer le rebond du tendon d’Achille.';
+            }
+
+            if (q.includes('epaule') || q.includes('deltoide')) {
+                return '**Épaules 3D équilibrées :**\n• **Deltoïde antérieur :** Développé militaire (barre, haltères ou Smith Machine) — déjà très sollicité sur les développés pectoraux.\n• **Deltoïde latéral (largeur) :** Élévations latérales haltères ou poulie basse (12-20 reps, contrôle strict sans hausser les trapèzes).\n• **Deltoïde postérieur :** Oiseau machine (Reverse Pec Deck) ou Face Pull à la poulie haute.';
+            }
+
+            if (q.includes('bras') || q.includes('biceps') || q.includes('triceps')) {
+                return '**Optimiser le volume des Bras :**\n• **Triceps (2/3 du volume du bras) :** Développé prise serrée Smith Machine + Extensions poulie haute + Extension corde au-dessus de la tête (étire la longue portion).\n• **Biceps :** Curl incliné haltères (longue portion) + Curl barre EZ ou pupitre + Curl marteau (brachial & avant-bras).';
+            }
+
+            if (q.includes('douleur') || q.includes('blessure') || q.includes('tendinite') || q.includes('echauffement')) {
+                return '**Prévention & Gestion d’une gêne articulaire :**\n1. **Échauffement progressif :** 5 min de mobilité + 2 à 3 séries de montée en charge avant ta série de travail.\n2. **Règle de non-douleur :** Si un mouvement pince l’épaule, le coude ou le genou, remplace-le immédiatement par une variante (ex. haltères prise neutre ou poulie à la place de la barre droite) via le bouton d’échange de l’appli.\n3. En cas de douleur aiguë ou persistante, consulte un professionnel de santé du sport.';
+            }
+
+            const matchedEx = getAllExercises().find(e => q.includes(e.name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')));
+            if (matchedEx) {
+                const prim = (matchedEx.primaryMuscles || [matchedEx.muscle]).join(', ');
+                return `**${matchedEx.name}** (${matchedEx.equipLabel}) :\n• **Muscles principaux :** ${prim}.\n• **Exécution :** ${matchedEx.instructions}\n• **Conseil clé :** ${matchedEx.tips}`;
+            }
+
+            const progName = (appState.program && appState.program.name) ? appState.program.name : 'ton programme';
+            return `Dans le cadre de **${progName}**, concentre-toi sur 3 piliers pour tes prochaines séances :\n1. **Régularité :** Valide chaque série dans l’onglet Séance pour suivre ta fatigue musculaire en temps réel.\n2. **Surcharge progressive :** Cherche à gagner 1 répétition ou +2,5 kg dès que tu maîtrises le haut de ta fourchette.\n3. **Récupération :** Respecte les zones rouges (<24h) sur ta carte anatomique avant de retravailler le même muscle.`;
+        }
 
         function saveState() {
             try {
@@ -854,7 +1296,7 @@
                 const all = getAllExercises().filter(e => e.muscle === muscle);
                 let matches = all.filter(e => {
                     if (equip === 'gym') return true;
-                    if (equip === 'dumbbells') return e.equip === 'dumbbells' || e.equip === 'bodyweight';
+                    if (equip === 'dumbbells') return e.equip === 'dumbbells' || e.equip === 'bodyweight' || e.equip === 'kettlebell';
                     return e.equip === 'bodyweight';
                 });
                 if (matches.length === 0) matches = all;
@@ -1077,88 +1519,193 @@
             }
 
             return {
+                name: 'Mon Programme • ' + splitName,
                 splitName,
                 goalLabel: goalLabels[goal] || 'Prise de masse',
                 days
             };
         }
 
+        function startEditingProgramName() {
+            const displayEl = document.getElementById('program-title-display');
+            const editBox = document.getElementById('program-title-edit-box');
+            const inputEl = document.getElementById('program-title-input');
+            if (!displayEl || !editBox || !inputEl) return;
+
+            inputEl.value = (appState.program && appState.program.name) ? appState.program.name : 'Mon Programme';
+            displayEl.classList.add('hidden');
+            editBox.classList.remove('hidden');
+            inputEl.focus();
+            inputEl.select();
+        }
+
+        function cancelEditingProgramName() {
+            const displayEl = document.getElementById('program-title-display');
+            const editBox = document.getElementById('program-title-edit-box');
+            if (displayEl) displayEl.classList.remove('hidden');
+            if (editBox) editBox.classList.add('hidden');
+        }
+
+        function handleProgramNameKeydown(event) {
+            if (event.key === 'Enter') {
+                event.preventDefault();
+                saveProgramName();
+            } else if (event.key === 'Escape') {
+                event.preventDefault();
+                cancelEditingProgramName();
+            }
+        }
+
+        function saveProgramName() {
+            const inputEl = document.getElementById('program-title-input');
+            if (!inputEl || !appState.program) return;
+            const trimmed = inputEl.value.trim();
+            if (!trimmed) {
+                showToast('Le nom du programme ne peut pas être vide', 'error');
+                return;
+            }
+            appState.program.name = trimmed;
+            saveState();
+            cancelEditingProgramName();
+            renderProgram();
+            renderDashboard();
+            showToast('Nom du programme enregistré !', 'success');
+        }
+
         function renderDashboard() {
             const prog = appState.program;
-            const nextIdx = prog && prog.days.length > 0 ? (appState.nextDayIndex % prog.days.length) : 0;
-            const nextDay = prog && prog.days[nextIdx] ? prog.days[nextIdx] : null;
+            const nextIdx = prog && Array.isArray(prog.days) && prog.days.length > 0 ? (appState.nextDayIndex % prog.days.length) : 0;
+            const nextDay = prog && Array.isArray(prog.days) && prog.days[nextIdx] ? prog.days[nextIdx] : null;
+
+            const progBadgeEl = document.getElementById('dash-program-name-badge');
+            if (progBadgeEl) {
+                progBadgeEl.textContent = (prog && prog.name) ? prog.name : 'Prochaine séance prête';
+            }
 
             const titleEl = document.getElementById('dash-next-workout-title');
             const metaEl = document.getElementById('dash-next-workout-meta');
-            if (nextDay) {
-                titleEl.textContent = nextDay.name;
-                metaEl.textContent = `${nextDay.exercises.length} exercices • ${nextDay.focus || 'Programme IA'}`;
-            } else {
-                titleEl.textContent = 'Séance prête';
-                metaEl.textContent = 'Programme personnalisé IA';
+            if (titleEl) {
+                titleEl.textContent = nextDay ? nextDay.name : 'Séance prête';
+            }
+            if (metaEl) {
+                metaEl.textContent = nextDay ? `${nextDay.exercises.length} exercices • ${nextDay.focus || 'Programme IA'}` : 'Programme personnalisé IA';
             }
 
-            const totalWorkouts = appState.history.length;
-            const totalVolumeKg = appState.history.reduce((acc, w) => acc + (Number(w.totalVolume) || 0), 0);
+            const historyList = Array.isArray(appState.history) ? appState.history : [];
+            const totalWorkouts = historyList.length;
+            const totalVolumeKg = historyList.reduce((acc, w) => acc + (Number(w && w.totalVolume) || 0), 0);
             const totalTons = (totalVolumeKg / 1000).toFixed(1).replace('.', ',');
-            const streakWeeks = computeStreakWeeks(appState.history);
+            const streakWeeks = computeStreakWeeks(historyList);
 
-            document.getElementById('stat-total-workouts').textContent = totalWorkouts;
-            document.getElementById('stat-total-volume').innerHTML = `${totalTons}<span class="text-xs font-bold text-zinc-400 ml-0.5">t</span>`;
-            document.getElementById('stat-streak').innerHTML = `${streakWeeks}<span class="text-xs font-bold text-zinc-400 ml-0.5">sem</span>`;
+            const workoutsEl = document.getElementById('stat-total-workouts');
+            const volumeEl = document.getElementById('stat-total-volume');
+            const streakEl = document.getElementById('stat-streak');
+            if (workoutsEl) workoutsEl.textContent = totalWorkouts;
+            if (volumeEl) volumeEl.innerHTML = `${totalTons}<span class="text-xs font-bold text-zinc-400 ml-0.5">t</span>`;
+            if (streakEl) streakEl.innerHTML = `${streakWeeks}<span class="text-xs font-bold text-zinc-400 ml-0.5">sem</span>`;
 
             populateChartExerciseSelect();
             updateProgressChart();
-            updateMuscleChart();
+            renderMuscleRecoveryAndBreakdown();
+            renderAnnualCalendar();
             renderHistoryList();
         }
 
-        function computeStreakWeeks(history) {
-            if (!Array.isArray(history) || history.length === 0) return 0;
-            const weekKeys = new Set();
-            history.forEach(w => {
-                const d = new Date(w.date);
-                if (!isNaN(d.getTime())) {
-                    const oneJan = new Date(d.getFullYear(), 0, 1);
-                    const week = Math.ceil((((d - oneJan) / 86400000) + oneJan.getDay() + 1) / 7);
-                    weekKeys.add(`${d.getFullYear()}-W${week}`);
+        function computeStreakWeeks(historyList) {
+            if (!Array.isArray(historyList) || historyList.length === 0) return 0;
+            const getWeekStart = (d) => {
+                const date = new Date(d);
+                if (isNaN(date.getTime())) return null;
+                date.setHours(0, 0, 0, 0);
+                const day = (date.getDay() + 6) % 7;
+                date.setDate(date.getDate() - day);
+                return date.getTime();
+            };
+            const weekSet = new Set();
+            historyList.forEach(w => {
+                const ws = getWeekStart(w.date);
+                if (ws !== null) weekSet.add(ws);
+            });
+            const currentWeek = getWeekStart(new Date());
+            const oneWeekMs = 7 * 24 * 3600 * 1000;
+            let cursor = weekSet.has(currentWeek) ? currentWeek : (weekSet.has(currentWeek - oneWeekMs) ? currentWeek - oneWeekMs : null);
+            if (cursor === null) return 0;
+            let streak = 0;
+            while (weekSet.has(cursor)) {
+                streak++;
+                cursor -= oneWeekMs;
+            }
+            return streak;
+        }
+
+        function getRecordedExerciseIds() {
+            const ids = new Set(Array.isArray(appState.trackedExercises) ? appState.trackedExercises : []);
+            Object.keys(appState.exerciseLogs || {}).forEach(id => {
+                const log = appState.exerciseLogs[id];
+                if (log && ((Array.isArray(log.history) && log.history.length > 0) || Number(log.weight) > 0)) {
+                    ids.add(id);
                 }
             });
-            return weekKeys.size;
+            return Array.from(ids).filter(id => Boolean(getExerciseById(id)));
         }
 
         function populateChartExerciseSelect() {
             const select = document.getElementById('chart-exercise-select');
             if (!select) return;
-            const loggedIds = Object.keys(appState.exerciseLogs || {});
-            const allEx = getAllExercises();
-            const candidates = loggedIds.length > 0
-                ? allEx.filter(e => loggedIds.includes(e.id))
-                : allEx.slice(0, 8);
+            const prevVal = select.value;
+            const recordedIds = getRecordedExerciseIds();
 
-            const currentVal = select.value;
-            select.innerHTML = candidates.map(ex => `<option value="${ex.id}">${ex.name}</option>`).join('');
-            if (currentVal && candidates.some(c => c.id === currentVal)) {
-                select.value = currentVal;
+            if (recordedIds.length === 0) {
+                select.innerHTML = `<option value="">Aucun exercice suivi (+)</option>`;
+                return;
+            }
+
+            select.innerHTML = recordedIds.map(id => {
+                const ex = getExerciseById(id);
+                return `<option value="${id}">${ex ? ex.name : id}</option>`;
+            }).join('');
+
+            if (prevVal && recordedIds.includes(prevVal)) {
+                select.value = prevVal;
+            } else {
+                select.value = recordedIds[0];
             }
         }
 
         function updateProgressChart() {
+            const select = document.getElementById('chart-exercise-select');
             const canvas = document.getElementById('progressChart');
-            if (!canvas || typeof Chart === 'undefined') return;
-            const exId = document.getElementById('chart-exercise-select').value;
-            const log = appState.exerciseLogs[exId];
+            const prBadge = document.getElementById('chart-current-pr-badge');
+            const subEl = document.getElementById('chart-exercise-subtitle');
+            if (!select || !canvas || typeof Chart === 'undefined') return;
 
-            let labels = ['Début', 'Séance 1', 'Séance 2'];
-            let values = [0, 0, 0];
+            const exId = select.value;
+            const ex = exId ? getExerciseById(exId) : null;
+            const log = exId && appState.exerciseLogs ? appState.exerciseLogs[exId] : null;
+            const entries = (log && Array.isArray(log.history)) ? log.history : [];
 
-            if (log && Array.isArray(log.history) && log.history.length > 0) {
-                labels = log.history.map((h, i) => {
-                    const dt = new Date(h.date);
-                    return isNaN(dt.getTime()) ? `#${i + 1}` : dt.toLocaleDateString('fr-FR', { day: '2-digit', month: 'short' });
-                });
-                values = log.history.map(h => Number(h.maxWeight) || 0);
+            if (subEl) {
+                subEl.textContent = ex ? `${ex.muscle} • Charge maximale (kg)` : 'Ajoute un exercice avec + pour suivre ta force';
             }
+
+            if (prBadge) {
+                if (log && Number(log.weight) > 0) {
+                    const maxW = entries.length > 0 ? Math.max(...entries.map(e => Number(e.maxWeight) || 0)) : Number(log.weight);
+                    prBadge.innerHTML = `Record : <strong class="text-emerald-400">${maxW} kg</strong> • Dernière : <strong class="text-white">${log.weight} kg × ${log.reps}</strong>`;
+                } else if (ex) {
+                    prBadge.textContent = 'Aucune charge enregistrée pour cet exercice';
+                } else {
+                    prBadge.textContent = 'Appuie sur + pour choisir un exercice';
+                }
+            }
+
+            const labels = entries.length > 0
+                ? entries.map(e => {
+                    const d = new Date(e.date);
+                    return isNaN(d.getTime()) ? '' : d.toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit' });
+                })
+                : ['Départ'];
+            const values = entries.length > 0 ? entries.map(e => Number(e.maxWeight) || 0) : [0];
 
             if (progressChartInstance) {
                 progressChartInstance.destroy();
@@ -1169,15 +1716,16 @@
                 data: {
                     labels,
                     datasets: [{
-                        label: 'Max (kg)',
+                        label: 'Charge (kg)',
                         data: values,
-                        borderColor: '#10b981',
-                        backgroundColor: 'rgba(16, 185, 129, 0.14)',
+                        borderColor: '#BB0B0B',
+                        backgroundColor: 'rgba(187, 11, 11, 0.18)',
                         borderWidth: 2.5,
-                        pointRadius: 3.5,
-                        pointBackgroundColor: '#34d399',
-                        fill: true,
-                        tension: 0.3
+                        pointBackgroundColor: '#ef4444',
+                        pointBorderColor: '#09090b',
+                        pointRadius: 4,
+                        tension: 0.3,
+                        fill: true
                     }]
                 },
                 options: {
@@ -1188,36 +1736,398 @@
                     },
                     scales: {
                         x: {
-                            ticks: { color: '#a1a1aa', font: { size: 10 } },
-                            grid: { color: 'rgba(255,255,255,0.04)' }
+                            grid: { color: 'rgba(255,255,255,0.04)' },
+                            ticks: { color: '#71717a', font: { size: 10 } }
                         },
                         y: {
                             beginAtZero: true,
-                            ticks: { color: '#a1a1aa', font: { size: 10 } },
-                            grid: { color: 'rgba(255,255,255,0.06)' }
+                            grid: { color: 'rgba(255,255,255,0.05)' },
+                            ticks: { color: '#71717a', font: { size: 10 } }
                         }
                     }
                 }
             });
         }
 
+        function openTrackExerciseModal(preselectExId = null) {
+            selectedTrackExerciseId = preselectExId;
+            const searchEl = document.getElementById('track-search-input');
+            const filterEl = document.getElementById('track-muscle-filter');
+            const dateEl = document.getElementById('track-init-date');
+            if (searchEl) searchEl.value = '';
+            if (filterEl) filterEl.value = 'ALL';
+            if (dateEl) dateEl.value = new Date().toISOString().slice(0, 10);
+
+            renderTrackExerciseList();
+            if (preselectExId) {
+                selectTrackExerciseItem(preselectExId);
+            } else {
+                const box = document.getElementById('track-selected-box');
+                if (box) box.classList.add('hidden');
+            }
+            openModal('track-exercise-modal');
+        }
+
+        function openQuickLogForSelectedExercise() {
+            const select = document.getElementById('chart-exercise-select');
+            const currentId = select && select.value ? select.value : null;
+            openTrackExerciseModal(currentId);
+        }
+
+        function renderTrackExerciseList() {
+            const q = (document.getElementById('track-search-input').value || '').toLowerCase().trim();
+            const muscle = document.getElementById('track-muscle-filter').value;
+            const listEl = document.getElementById('track-modal-list');
+            if (!listEl) return;
+
+            const matches = getAllExercises().filter(ex => {
+                const okM = muscle === 'ALL' || ex.muscle === muscle;
+                const okQ = !q || ex.name.toLowerCase().includes(q) || ex.muscle.toLowerCase().includes(q);
+                return okM && okQ;
+            });
+
+            listEl.innerHTML = matches.map(ex => {
+                const isSelected = selectedTrackExerciseId === ex.id;
+                const log = appState.exerciseLogs[ex.id];
+                return `
+                    <button type="button" onclick="selectTrackExerciseItem('${ex.id}')" class="w-full px-3 py-2.5 rounded-xl border text-left flex items-center justify-between gap-2 transition ${isSelected ? 'bg-emerald-500/15 border-emerald-500 text-white' : 'bg-zinc-950 hover:bg-zinc-850 border-zinc-800 text-zinc-200'}">
+                        <div class="min-w-0">
+                            <div class="text-xs font-bold truncate">${ex.name}</div>
+                            <div class="text-[10px] text-zinc-400">${ex.muscle} • ${ex.equipLabel}${log ? ` • PR: ${log.weight}kg` : ''}</div>
+                        </div>
+                        <span class="px-2 py-0.5 rounded-md ${isSelected ? 'bg-emerald-500 text-zinc-950' : 'bg-zinc-800 text-zinc-300'} text-[10px] font-extrabold shrink-0">
+                            ${isSelected ? 'Choisi' : 'Sélectionner'}
+                        </span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectTrackExerciseItem(exId) {
+            selectedTrackExerciseId = exId;
+            const ex = getExerciseById(exId);
+            if (!ex) return;
+            const box = document.getElementById('track-selected-box');
+            const nameEl = document.getElementById('track-selected-name');
+            const muscleEl = document.getElementById('track-selected-muscle');
+            const weightEl = document.getElementById('track-init-weight');
+            const repsEl = document.getElementById('track-init-reps');
+            const log = appState.exerciseLogs[exId];
+
+            if (nameEl) nameEl.textContent = ex.name;
+            if (muscleEl) muscleEl.textContent = ex.muscle;
+            if (weightEl) weightEl.value = log && log.weight ? log.weight : '';
+            if (repsEl) repsEl.value = log && log.reps ? log.reps : 10;
+            if (box) box.classList.remove('hidden');
+            renderTrackExerciseList();
+        }
+
+        function confirmTrackExercise() {
+            if (!selectedTrackExerciseId) {
+                showToast('Sélectionne un exercice dans la liste', 'error');
+                return;
+            }
+            if (!Array.isArray(appState.trackedExercises)) appState.trackedExercises = [];
+            if (!appState.trackedExercises.includes(selectedTrackExerciseId)) {
+                appState.trackedExercises.push(selectedTrackExerciseId);
+            }
+
+            const weightVal = parseFloat(document.getElementById('track-init-weight').value);
+            const repsVal = parseInt(document.getElementById('track-init-reps').value, 10) || 10;
+            const dateStr = document.getElementById('track-init-date').value;
+            const isoDate = dateStr ? new Date(dateStr + 'T12:00:00').toISOString() : new Date().toISOString();
+
+            if (!isNaN(weightVal) && weightVal > 0) {
+                if (!appState.exerciseLogs[selectedTrackExerciseId]) {
+                    appState.exerciseLogs[selectedTrackExerciseId] = { weight: weightVal, reps: repsVal, date: isoDate, history: [] };
+                }
+                const log = appState.exerciseLogs[selectedTrackExerciseId];
+                log.weight = weightVal;
+                log.reps = repsVal;
+                log.date = isoDate;
+                if (!Array.isArray(log.history)) log.history = [];
+                log.history.push({ date: isoDate, maxWeight: weightVal, reps: repsVal });
+
+                const ex = getExerciseById(selectedTrackExerciseId);
+                const ts = new Date(isoDate).getTime();
+                mapExerciseToAnatomicalParts(ex).forEach(part => {
+                    if (!appState.muscleLastTrained[part] || ts > appState.muscleLastTrained[part]) {
+                        appState.muscleLastTrained[part] = ts;
+                    }
+                });
+            }
+
+            saveState();
+            closeModal('track-exercise-modal');
+            populateChartExerciseSelect();
+            const select = document.getElementById('chart-exercise-select');
+            if (select) select.value = selectedTrackExerciseId;
+            updateProgressChart();
+            renderMuscleRecoveryAndBreakdown();
+            renderAnnualCalendar();
+            showToast('Exercice ajouté au suivi de progression !', 'success');
+        }
+
+        function renderHistoryList() {
+            const listEl = document.getElementById('workout-history-list');
+            const badgeEl = document.getElementById('history-count-badge');
+            const history = Array.isArray(appState.history) ? [...appState.history].reverse() : [];
+
+            if (badgeEl) {
+                badgeEl.textContent = `${history.length} séance${history.length > 1 ? 's' : ''}`;
+            }
+            if (!listEl) return;
+
+            if (history.length === 0) {
+                listEl.innerHTML = `
+                    <div class="bg-zinc-900/70 border border-zinc-800/80 rounded-2xl p-4 text-center text-xs text-zinc-500">
+                        Aucune séance terminée pour l'instant. Lance ton premier entraînement !
+                    </div>
+                `;
+                return;
+            }
+
+            listEl.innerHTML = history.slice(0, 10).map(w => {
+                const d = new Date(w.date);
+                const dateLabel = isNaN(d.getTime()) ? '' : d.toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short' });
+                return `
+                    <div class="bg-zinc-900/90 border border-zinc-800/80 rounded-2xl p-3.5 flex items-center justify-between gap-2">
+                        <div class="min-w-0">
+                            <div class="text-xs font-extrabold text-white truncate">${w.name}</div>
+                            <div class="text-[11px] text-zinc-400 mt-0.5">${dateLabel} • ${w.durationMin || 0} min • ${w.completedSets || 0} séries</div>
+                        </div>
+                        <div class="text-right shrink-0">
+                            <div class="text-xs font-black text-emerald-400 tabular-nums">${Math.round(w.totalVolume || 0)} kg</div>
+                            <div class="text-[10px] text-zinc-500">volume</div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function setMuscleViewMode(mode) {
+            muscleViewMode = mode;
+            ['series', 'fatigue', 'force'].forEach(m => {
+                const tab = document.getElementById(`muscle-tab-${m}`);
+                const view = document.getElementById(`muscle-view-${m}`);
+                if (tab) {
+                    tab.className = m === mode
+                        ? 'py-2 rounded-xl text-xs font-extrabold bg-zinc-700 text-white shadow transition'
+                        : 'py-2 rounded-xl text-xs font-bold text-zinc-400 hover:text-white transition';
+                }
+                if (view) {
+                    if (m === mode) view.classList.remove('hidden');
+                    else view.classList.add('hidden');
+                }
+            });
+            const sub = document.getElementById('muscle-panel-subtitle');
+            if (sub) {
+                if (mode === 'fatigue') sub.textContent = 'État de fatigue et récupération musculaire';
+                else if (mode === 'series') sub.textContent = 'Répartition précise des séries par groupe';
+                else sub.textContent = 'Records de charge max enregistrés (kg)';
+            }
+            if (mode === 'series') {
+                updateMuscleChart();
+            } else if (mode === 'force') {
+                renderMuscleForceList();
+            }
+        }
+
+        function mapExerciseToAnatomicalParts(ex) {
+            if (!ex) return [];
+            const id = (ex.id || '').toLowerCase();
+            const text = `${ex.name || ''} ${(ex.primaryMuscles || []).join(' ')}`.toLowerCase();
+            const parts = new Set();
+
+            if (ex.muscle === 'Pectoraux') {
+                parts.add('chest');
+            } else if (ex.muscle === 'Dos') {
+                if (text.includes('trapèze') || text.includes('rhomboïde') || text.includes('horizontal') || text.includes('t-bar') || id.includes('row')) {
+                    parts.add('traps');
+                }
+                parts.add('lats');
+            } else if (ex.muscle === 'Épaules') {
+                if (text.includes('trapèze') || id.includes('shrug')) {
+                    parts.add('traps');
+                } else {
+                    parts.add('shoulders');
+                }
+            } else if (ex.muscle === 'Bras') {
+                if (text.includes('triceps') || text.includes('serrée') || text.includes('front') || text.includes('diamant') || text.includes('nuque')) {
+                    parts.add('triceps');
+                } else {
+                    parts.add('biceps');
+                    if (text.includes('marteau') || text.includes('brachio')) parts.add('forearms');
+                }
+            } else if (ex.muscle === 'Jambes') {
+                if (text.includes('mollet') || text.includes('gastrocnémien') || id.includes('calf')) {
+                    parts.add('calves');
+                } else if (text.includes('fessier') && !text.includes('quadriceps')) {
+                    parts.add('glutes');
+                    parts.add('hamstrings');
+                } else if (text.includes('ischio') || id.includes('curl') || id.includes('rdl') || id.includes('romanian')) {
+                    parts.add('hamstrings');
+                    parts.add('glutes');
+                } else {
+                    parts.add('quads');
+                    parts.add('glutes');
+                }
+            } else if (ex.muscle === 'Abdos') {
+                parts.add('abs');
+            }
+            return Array.from(parts);
+        }
+
+        function syncHistoricalMuscleData() {
+            if (!appState.muscleLastTrained) appState.muscleLastTrained = {};
+            const historyList = Array.isArray(appState.history) ? appState.history : [];
+            historyList.forEach(w => {
+                const ts = new Date(w.date).getTime();
+                if (isNaN(ts)) return;
+                if (w.anatomicalSets && typeof w.anatomicalSets === 'object') {
+                    Object.keys(w.anatomicalSets).forEach(part => {
+                        if (!appState.muscleLastTrained[part] || ts > appState.muscleLastTrained[part]) {
+                            appState.muscleLastTrained[part] = ts;
+                        }
+                    });
+                } else if (w.muscleSets && typeof w.muscleSets === 'object') {
+                    const fallbackMap = {
+                        'Pectoraux': ['chest'],
+                        'Dos': ['lats', 'traps'],
+                        'Épaules': ['shoulders'],
+                        'Bras': ['biceps', 'triceps'],
+                        'Jambes': ['quads', 'hamstrings', 'glutes', 'calves'],
+                        'Abdos': ['abs']
+                    };
+                    Object.keys(w.muscleSets).forEach(m => {
+                        (fallbackMap[m] || []).forEach(part => {
+                            if (!appState.muscleLastTrained[part] || ts > appState.muscleLastTrained[part]) {
+                                appState.muscleLastTrained[part] = ts;
+                            }
+                        });
+                    });
+                }
+            });
+
+            Object.keys(appState.exerciseLogs || {}).forEach(exId => {
+                const log = appState.exerciseLogs[exId];
+                if (!log || !log.date) return;
+                const ts = new Date(log.date).getTime();
+                if (isNaN(ts)) return;
+                const ex = getExerciseById(exId);
+                mapExerciseToAnatomicalParts(ex).forEach(part => {
+                    if (!appState.muscleLastTrained[part] || ts > appState.muscleLastTrained[part]) {
+                        appState.muscleLastTrained[part] = ts;
+                    }
+                });
+            });
+        }
+
+        function getMuscleFatigueInfo(partKey) {
+            const meta = ANATOMICAL_PARTS[partKey] || { label: partKey, recoveryHours: 48 };
+            const lastTs = appState.muscleLastTrained ? appState.muscleLastTrained[partKey] : null;
+            if (!lastTs) {
+                return { status: 'fresh', fill: '#d4d4d8', badge: 'Prêt (100%)', badgeClass: 'bg-zinc-800 text-zinc-200', detail: 'Muscle frais • Prêt à être entraîné' };
+            }
+            const hoursAgo = Math.max(0, (Date.now() - lastTs) / 3600000);
+            const hRounded = Math.round(hoursAgo);
+            if (hoursAgo < 24) {
+                return { status: 'fatigued', fill: '#ff4d3d', badge: 'Fatigué', badgeClass: 'bg-[#ff4d3d]/20 text-[#ff6b5e]', detail: `Entraîné il y a ${hRounded}h • Repos conseillé` };
+            }
+            if (hoursAgo < meta.recoveryHours) {
+                return { status: 'recovering', fill: '#ffd000', badge: 'En récupération', badgeClass: 'bg-[#ffd000]/20 text-[#ffd000]', detail: `Il y a ${hRounded}h • Récupération en cours` };
+            }
+            if (hoursAgo < meta.recoveryHours + 24) {
+                return { status: 'almost', fill: '#eab308', badge: 'Presque prêt', badgeClass: 'bg-amber-500/15 text-amber-300', detail: `Il y a ${hRounded}h • Récupération à ~90%` };
+            }
+            return { status: 'fresh', fill: '#d4d4d8', badge: 'Prêt (100%)', badgeClass: 'bg-emerald-500/15 text-emerald-400', detail: `Dernière séance il y a ${Math.floor(hoursAgo / 24)}j` };
+        }
+
+        function selectBodyMuscle(partKey) {
+            selectedBodyMuscleKey = partKey;
+            const meta = ANATOMICAL_PARTS[partKey];
+            if (!meta) return;
+            const info = getMuscleFatigueInfo(partKey);
+            const nameEl = document.getElementById('selected-muscle-name');
+            const statusEl = document.getElementById('selected-muscle-status');
+            const badgeEl = document.getElementById('selected-muscle-badge');
+            if (nameEl) nameEl.textContent = meta.label;
+            if (statusEl) statusEl.textContent = info.detail;
+            if (badgeEl) {
+                badgeEl.textContent = info.badge;
+                badgeEl.className = `px-2.5 py-1 rounded-lg text-[10px] font-bold shrink-0 ${info.badgeClass}`;
+            }
+        }
+
+        function renderMuscleRecoveryAndBreakdown() {
+            const keys = Object.keys(ANATOMICAL_PARTS);
+            let freshCount = 0;
+            let firstActiveKey = null;
+
+            keys.forEach(partKey => {
+                const info = getMuscleFatigueInfo(partKey);
+                if (info.status === 'fresh') freshCount++;
+                else if (!firstActiveKey) firstActiveKey = partKey;
+
+                document.querySelectorAll(`[data-part="${partKey}"]`).forEach(el => {
+                    el.setAttribute('fill', info.fill);
+                });
+            });
+
+            const freshBadge = document.getElementById('muscle-fresh-count');
+            if (freshBadge) {
+                const pct = Math.round((freshCount / keys.length) * 100);
+                freshBadge.textContent = `${pct}% prêts`;
+            }
+
+            if (selectedBodyMuscleKey && ANATOMICAL_PARTS[selectedBodyMuscleKey]) {
+                selectBodyMuscle(selectedBodyMuscleKey);
+            } else if (firstActiveKey) {
+                selectBodyMuscle(firstActiveKey);
+            } else {
+                const nameEl = document.getElementById('selected-muscle-name');
+                const statusEl = document.getElementById('selected-muscle-status');
+                const badgeEl = document.getElementById('selected-muscle-badge');
+                if (nameEl) nameEl.textContent = 'Tous les muscles sont frais';
+                if (statusEl) statusEl.textContent = 'Appuie sur un groupe musculaire du schéma';
+                if (badgeEl) {
+                    badgeEl.textContent = '100% prêt';
+                    badgeEl.className = 'px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-400 text-[10px] font-bold shrink-0';
+                }
+            }
+
+            if (muscleViewMode === 'series') updateMuscleChart();
+            if (muscleViewMode === 'force') renderMuscleForceList();
+        }
+
         function updateMuscleChart() {
             const canvas = document.getElementById('muscleChart');
             if (!canvas || typeof Chart === 'undefined') return;
 
-            const muscles = ['Pectoraux', 'Dos', 'Jambes', 'Épaules', 'Bras', 'Abdos'];
-            const counts = muscles.map(m => {
-                let total = 0;
-                appState.history.forEach(w => {
-                    if (w.muscleSets && w.muscleSets[m]) {
-                        total += Number(w.muscleSets[m]) || 0;
-                    }
-                });
-                return total;
+            const keys = Object.keys(ANATOMICAL_PARTS);
+            const countsMap = {};
+            keys.forEach(k => countsMap[k] = 0);
+
+            appState.history.forEach(w => {
+                if (w.anatomicalSets && typeof w.anatomicalSets === 'object') {
+                    Object.keys(w.anatomicalSets).forEach(k => {
+                        if (countsMap[k] !== undefined) countsMap[k] += Number(w.anatomicalSets[k]) || 0;
+                    });
+                } else if (w.muscleSets && typeof w.muscleSets === 'object') {
+                    const fallback = { Pectoraux: 'chest', Dos: 'lats', Jambes: 'quads', Épaules: 'shoulders', Bras: 'biceps', Abdos: 'abs' };
+                    Object.keys(w.muscleSets).forEach(m => {
+                        const k = fallback[m];
+                        if (k) countsMap[k] += Number(w.muscleSets[m]) || 0;
+                    });
+                }
             });
 
-            const hasAny = counts.some(c => c > 0);
-            const dataValues = hasAny ? counts : [1, 1, 1, 1, 1, 1];
+            const sorted = keys
+                .map(k => ({ key: k, label: ANATOMICAL_PARTS[k].label, color: ANATOMICAL_PARTS[k].color, sets: countsMap[k] }))
+                .sort((a, b) => b.sets - a.sets);
+
+            const totalSets = sorted.reduce((acc, item) => acc + item.sets, 0);
+            const activeItems = totalSets > 0 ? sorted.filter(i => i.sets > 0) : sorted.slice(0, 6);
 
             if (muscleChartInstance) {
                 muscleChartInstance.destroy();
@@ -1226,17 +2136,10 @@
             muscleChartInstance = new Chart(canvas.getContext('2d'), {
                 type: 'doughnut',
                 data: {
-                    labels: muscles,
+                    labels: activeItems.map(i => i.label),
                     datasets: [{
-                        data: dataValues,
-                        backgroundColor: [
-                            '#10b981',
-                            '#3b82f6',
-                            '#f59e0b',
-                            '#a855f7',
-                            '#ec4899',
-                            '#14b8a6'
-                        ],
+                        data: totalSets > 0 ? activeItems.map(i => i.sets) : activeItems.map(() => 1),
+                        backgroundColor: activeItems.map(i => i.color),
                         borderColor: '#18181b',
                         borderWidth: 2
                     }]
@@ -1244,39 +2147,119 @@
                 options: {
                     responsive: true,
                     maintainAspectRatio: false,
+                    cutout: '66%',
                     plugins: {
-                        legend: {
-                            position: 'right',
-                            labels: { color: '#d4d4d8', font: { size: 11 }, boxWidth: 10, padding: 10 }
-                        }
+                        legend: { display: false }
                     }
                 }
             });
+
+            const listEl = document.getElementById('muscle-breakdown-list');
+            if (listEl) {
+                if (totalSets === 0) {
+                    listEl.innerHTML = `<div class="text-[11px] text-zinc-400 p-2">Valide des séries en séance pour afficher la répartition précise par sous-groupe musculaire.</div>`;
+                } else {
+                    listEl.innerHTML = activeItems.map(item => {
+                        const pct = Math.round((item.sets / totalSets) * 100);
+                        return `
+                            <div class="flex items-center justify-between gap-2 text-[11px] bg-zinc-950/70 px-2.5 py-1.5 rounded-xl border border-zinc-800/70">
+                                <div class="flex items-center gap-1.5 min-w-0">
+                                    <span class="w-2 h-2 rounded-full shrink-0" style="background:${item.color}"></span>
+                                    <span class="text-zinc-200 font-semibold truncate">${item.label}</span>
+                                </div>
+                                <span class="font-extrabold text-white tabular-nums shrink-0">${item.sets} <span class="text-zinc-500 font-normal">(${pct}%)</span></span>
+                            </div>
+                        `;
+                    }).join('');
+                }
+            }
         }
 
-        function renderHistoryList() {
-            const list = document.getElementById('workout-history-list');
-            const badge = document.getElementById('history-count-badge');
-            const items = [...appState.history].reverse();
-            badge.textContent = `${items.length} séance${items.length > 1 ? 's' : ''}`;
-
-            if (items.length === 0) {
-                list.innerHTML = `<div class="bg-zinc-900/70 border border-zinc-800/80 rounded-2xl p-4 text-center text-xs text-zinc-400">Aucune séance terminée pour l'instant. Lance ta première séance !</div>`;
-                return;
-            }
-
-            list.innerHTML = items.slice(0, 8).map(w => {
-                const dt = new Date(w.date);
-                const dateStr = isNaN(dt.getTime()) ? '' : dt.toLocaleDateString('fr-FR', { day: '2-digit', month: 'short' });
+        function renderMuscleForceList() {
+            const listEl = document.getElementById('muscle-force-list');
+            if (!listEl) return;
+            const groups = ['Pectoraux', 'Dos', 'Jambes', 'Épaules', 'Bras', 'Abdos'];
+            listEl.innerHTML = groups.map(g => {
+                let bestEx = null;
+                let bestWeight = 0;
+                getAllExercises().filter(e => e.muscle === g).forEach(ex => {
+                    const log = appState.exerciseLogs[ex.id];
+                    if (log && Number(log.weight) > bestWeight) {
+                        bestWeight = Number(log.weight);
+                        bestEx = ex;
+                    }
+                });
                 return `
-                    <div class="bg-zinc-900/90 border border-zinc-800/80 rounded-2xl p-3.5 flex items-center justify-between gap-2">
-                        <div>
-                            <div class="text-xs font-extrabold text-white">${w.name}</div>
-                            <div class="text-[11px] text-zinc-400 mt-0.5">${dateStr} • ${w.durationMin || 30} min • ${w.completedSets || 0} séries</div>
+                    <div class="flex items-center justify-between gap-2 bg-zinc-950/80 border border-zinc-800/80 rounded-2xl px-3 py-2">
+                        <div class="min-w-0">
+                            <div class="text-xs font-bold text-white">${g}</div>
+                            <div class="text-[10px] text-zinc-400 truncate">${bestEx ? bestEx.name : 'Aucun record enregistré'}</div>
                         </div>
-                        <div class="text-right">
-                            <div class="text-xs font-black text-emerald-400 tabular-nums">${Math.round(Number(w.totalVolume) || 0)} kg</div>
-                            <div class="text-[10px] text-zinc-500">volume</div>
+                        <div class="text-xs font-black ${bestEx ? 'text-emerald-400' : 'text-zinc-600'} tabular-nums shrink-0">
+                            ${bestEx ? `${bestWeight} kg` : '--'}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderAnnualCalendar() {
+            const gridEl = document.getElementById('annual-calendar-grid');
+            const yearEl = document.getElementById('calendar-year-title');
+            const countEl = document.getElementById('calendar-active-days-count');
+            if (!gridEl) return;
+
+            const now = new Date();
+            const year = now.getFullYear();
+            const todayStr = `${year}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+            if (yearEl) yearEl.textContent = String(year);
+
+            const trainedDaysSet = new Set();
+            (appState.history || []).forEach(w => {
+                const d = new Date(w.date);
+                if (!isNaN(d.getTime()) && d.getFullYear() === year) {
+                    trainedDaysSet.add(`${year}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`);
+                }
+            });
+            Object.values(appState.exerciseLogs || {}).forEach(log => {
+                if (log && Array.isArray(log.history)) {
+                    log.history.forEach(entry => {
+                        const d = new Date(entry.date);
+                        if (!isNaN(d.getTime()) && d.getFullYear() === year) {
+                            trainedDaysSet.add(`${year}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`);
+                        }
+                    });
+                }
+            });
+
+            if (countEl) countEl.textContent = String(trainedDaysSet.size);
+
+            const monthNames = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+            const currentMonthIdx = now.getMonth();
+
+            gridEl.innerHTML = monthNames.map((mName, mIdx) => {
+                const daysInMonth = new Date(year, mIdx + 1, 0).getDate();
+                const firstDayJs = new Date(year, mIdx, 1).getDay();
+                const startOffset = (firstDayJs + 6) % 7;
+
+                let cellsHtml = '';
+                for (let blank = 0; blank < startOffset; blank++) {
+                    cellsHtml += `<div class="aspect-square"></div>`;
+                }
+                for (let day = 1; day <= daysInMonth; day++) {
+                    const key = `${year}-${String(mIdx + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+                    const isTrained = trainedDaysSet.has(key);
+                    const isToday = key === todayStr;
+                    const bgClass = isTrained ? 'bg-[#ff4d4d] shadow-[0_0_6px_rgba(255,77,77,0.45)]' : 'bg-zinc-800/80';
+                    const ringClass = isToday ? 'ring-2 ring-white ring-offset-1 ring-offset-zinc-900' : '';
+                    cellsHtml += `<div title="${day} ${mName}" class="aspect-square rounded-[3px] ${bgClass} ${ringClass}"></div>`;
+                }
+
+                return `
+                    <div>
+                        <div class="text-[11px] font-extrabold tracking-wider mb-1.5 ${mIdx === currentMonthIdx ? 'text-[#ff4d4d]' : 'text-zinc-400'}">${mName}</div>
+                        <div class="grid grid-cols-7 gap-[3px]">
+                            ${cellsHtml}
                         </div>
                     </div>
                 `;
@@ -1285,27 +2268,34 @@
 
         function renderProgram() {
             const prog = appState.program;
+            if (!prog.name) {
+                prog.name = 'Mon Programme • ' + (prog.splitName || 'Personnalisé');
+            }
+            const titleTextEl = document.getElementById('program-title-text');
+            if (titleTextEl) {
+                titleTextEl.textContent = prog.name;
+            }
             document.getElementById('program-split-badge').textContent = `${prog.splitName} • ${prog.goalLabel}`;
 
             const container = document.getElementById('program-days-container');
             container.innerHTML = prog.days.map((day, dayIdx) => {
                 const isNext = (appState.nextDayIndex % prog.days.length) === dayIdx;
                 return `
-                    <div class="bg-zinc-900 border ${isNext ? 'border-emerald-500/40' : 'border-zinc-800'} rounded-3xl p-4 space-y-3">
+                    <div class="bg-zinc-900 border ${isNext ? 'border-[#BB0B0B]/50' : 'border-zinc-800'} rounded-3xl p-4 space-y-3">
                         <div class="flex items-start justify-between gap-2">
                             <div class="min-w-0 flex-1">
                                 <div class="flex items-center gap-2 flex-wrap">
                                     <h3 class="text-sm font-extrabold text-white">${day.name}</h3>
-                                    ${isNext ? '<span class="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-400 text-[10px] font-bold">Suivante</span>' : ''}
+                                    ${isNext ? '<span class="px-2 py-0.5 rounded-md bg-[#BB0B0B]/20 text-[#ef4444] text-[10px] font-bold">Suivante</span>' : ''}
                                 </div>
                                 <p class="text-[11px] text-zinc-400 mt-0.5">${day.focus || 'Séance personnalisée'}</p>
                             </div>
                             <div class="flex items-center gap-1.5 shrink-0">
                                 <button type="button" onclick="openWorkoutEditor(${dayIdx})" class="px-3 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-700/80 text-zinc-200 font-bold text-xs flex items-center gap-1 active:scale-95 transition">
-                                    <i data-lucide="pencil" class="w-3.5 h-3.5 text-emerald-400"></i> Éditer
+                                    <i data-lucide="pencil" class="w-3.5 h-3.5 text-[#ef4444]"></i> Éditer
                                 </button>
-                                <button type="button" onclick="startWorkoutForDay(${dayIdx})" class="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-extrabold text-xs flex items-center gap-1 active:scale-95 transition">
-                                    <i data-lucide="play" class="w-3.5 h-3.5 fill-zinc-950"></i> Lancer
+                                <button type="button" onclick="startWorkoutForDay(${dayIdx})" class="px-3.5 py-2 rounded-xl bg-[#BB0B0B] hover:bg-[#d10d0d] text-white font-extrabold text-xs flex items-center gap-1 active:scale-95 transition">
+                                    <i data-lucide="play" class="w-3.5 h-3.5 fill-white"></i> Lancer
                                 </button>
                             </div>
                         </div>
@@ -1542,13 +2532,14 @@
 
         function addExerciseToEditor(exId) {
             if (!editorState) return;
+            const ex = getExerciseById(exId);
             const lastLog = appState.exerciseLogs[exId];
             editorState.exercises.push({
                 exerciseId: exId,
-                sets: 3,
-                reps: '8-12',
+                sets: (ex && ex.defaultSets) ? ex.defaultSets : 3,
+                reps: (ex && ex.defaultReps) ? ex.defaultReps : '8-12',
                 defaultWeight: lastLog ? lastLog.weight : '',
-                rest: 90
+                rest: (ex && ex.defaultRest) ? ex.defaultRest : 90
             });
             renderWorkoutEditorExercises();
             showToast('Exercice ajouté à la séance', 'success');
@@ -1557,24 +2548,34 @@
         function addCustomExerciseInEditor() {
             const nameInput = document.getElementById('editor-custom-ex-name');
             const muscleSelect = document.getElementById('editor-custom-ex-muscle');
+            const equipSelect = document.getElementById('editor-custom-ex-equip');
+            const primaryInput = document.getElementById('editor-custom-ex-primary');
+            const secondaryInput = document.getElementById('editor-custom-ex-secondary');
             const name = nameInput.value.trim();
             if (!name) {
                 showToast('Entre un nom pour l’exercice personnalisé', 'error');
                 return;
             }
+            const equipVal = equipSelect ? equipSelect.value : 'custom';
+            const primaryList = (primaryInput.value || '').split(',').map(s => s.trim()).filter(Boolean);
+            const secondaryList = (secondaryInput.value || '').split(',').map(s => s.trim()).filter(Boolean);
             const customId = 'custom_' + Date.now();
             const newEx = {
                 id: customId,
                 name,
                 muscle: muscleSelect.value,
-                equip: 'custom',
-                equipLabel: 'Personnalisé',
+                primaryMuscles: primaryList.length > 0 ? primaryList : [muscleSelect.value],
+                secondaryMuscles: secondaryList,
+                equip: equipVal,
+                equipLabel: EQUIP_LABELS[equipVal] || 'Personnalisé',
                 compound: false,
                 instructions: 'Exercice personnalisé ajouté par l’utilisateur.',
                 tips: 'Maintiens une exécution contrôlée et note tes charges à chaque séance.'
             };
             appState.customExercises.push(newEx);
             nameInput.value = '';
+            primaryInput.value = '';
+            secondaryInput.value = '';
             addExerciseToEditor(customId);
             renderEditorLibraryPicker();
         }
@@ -1897,6 +2898,8 @@
             let totalVolume = 0;
             let completedSetsCount = 0;
             const muscleSets = {};
+            const anatomicalSets = {};
+            const nowTs = Date.now();
 
             aw.exercises.forEach(item => {
                 const ex = getExerciseById(item.exerciseId);
@@ -1914,6 +2917,10 @@
 
                         if (ex) {
                             muscleSets[ex.muscle] = (muscleSets[ex.muscle] || 0) + 1;
+                            mapExerciseToAnatomicalParts(ex).forEach(part => {
+                                anatomicalSets[part] = (anatomicalSets[part] || 0) + 1;
+                                appState.muscleLastTrained[part] = nowTs;
+                            });
                         }
                         if (w > bestWeight || (w === bestWeight && r > bestReps)) {
                             bestWeight = w;
@@ -1953,7 +2960,8 @@
                 durationMin,
                 totalVolume,
                 completedSets: completedSetsCount,
-                muscleSets
+                muscleSets,
+                anatomicalSets
             });
 
             appState.nextDayIndex = (aw.dayIdx + 1) % appState.program.days.length;
@@ -2057,7 +3065,9 @@
             const filtered = getAllExercises().filter(ex => {
                 const matchMuscle = libMuscleFilter === 'ALL' || ex.muscle === libMuscleFilter;
                 const matchEquip = libEquipFilter === 'ALL' || ex.equip === libEquipFilter;
-                const matchQuery = !query || ex.name.toLowerCase().includes(query) || ex.muscle.toLowerCase().includes(query);
+                const primText = Array.isArray(ex.primaryMuscles) ? ex.primaryMuscles.join(' ').toLowerCase() : '';
+                const secText = Array.isArray(ex.secondaryMuscles) ? ex.secondaryMuscles.join(' ').toLowerCase() : '';
+                const matchQuery = !query || ex.name.toLowerCase().includes(query) || ex.muscle.toLowerCase().includes(query) || primText.includes(query) || secText.includes(query) || (ex.equipLabel || '').toLowerCase().includes(query);
                 return matchMuscle && matchEquip && matchQuery;
             });
 
@@ -2066,15 +3076,19 @@
 
             list.innerHTML = filtered.map(ex => {
                 const log = appState.exerciseLogs[ex.id];
+                const primMuscles = Array.isArray(ex.primaryMuscles) && ex.primaryMuscles.length > 0 ? ex.primaryMuscles.join(' • ') : ex.muscle;
+                const secMuscles = Array.isArray(ex.secondaryMuscles) && ex.secondaryMuscles.length > 0 ? ex.secondaryMuscles.join(', ') : '';
                 return `
                     <div onclick="openExerciseDetail('${ex.id}')" class="bg-zinc-900/90 hover:bg-zinc-850 border border-zinc-800/80 rounded-2xl p-3.5 flex items-center justify-between gap-3 cursor-pointer active:scale-[0.99] transition">
-                        <div class="min-w-0">
-                            <div class="flex items-center gap-1.5 mb-1">
+                        <div class="min-w-0 space-y-1">
+                            <div class="flex items-center gap-1.5 flex-wrap">
                                 <span class="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-400 text-[10px] font-bold">${ex.muscle}</span>
-                                <span class="px-2 py-0.5 rounded-md bg-zinc-800 text-zinc-400 text-[10px] font-semibold">${ex.equipLabel}</span>
+                                <span class="px-2 py-0.5 rounded-md bg-zinc-800 text-zinc-300 text-[10px] font-semibold">${ex.equipLabel}</span>
                             </div>
                             <h4 class="text-sm font-bold text-white truncate">${ex.name}</h4>
-                            ${log ? `<p class="text-[11px] text-emerald-400/90 mt-0.5">Record : ${log.weight} kg × ${log.reps}</p>` : ''}
+                            <p class="text-[11px] text-zinc-300 truncate"><span class="text-emerald-400 font-semibold">Cible :</span> ${primMuscles}</p>
+                            ${secMuscles ? `<p class="text-[10px] text-zinc-500 truncate">Secondaires : ${secMuscles}</p>` : ''}
+                            ${log ? `<p class="text-[11px] text-emerald-400/90 font-semibold">Record : ${log.weight} kg × ${log.reps}</p>` : ''}
                         </div>
                         <i data-lucide="chevron-right" class="w-4 h-4 text-zinc-500 shrink-0"></i>
                     </div>
@@ -2105,6 +3119,20 @@
             document.getElementById('modal-ex-name').textContent = ex.name;
             document.getElementById('modal-ex-instructions').textContent = ex.instructions;
             document.getElementById('modal-ex-tips').textContent = ex.tips;
+
+            const primContainer = document.getElementById('modal-ex-primary-muscles');
+            const secContainer = document.getElementById('modal-ex-secondary-muscles');
+            const primList = Array.isArray(ex.primaryMuscles) && ex.primaryMuscles.length > 0 ? ex.primaryMuscles : [ex.muscle];
+            const secList = Array.isArray(ex.secondaryMuscles) ? ex.secondaryMuscles : [];
+
+            if (primContainer) {
+                primContainer.innerHTML = primList.map(m => `<span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-[11px] font-bold">${m}</span>`).join('');
+            }
+            if (secContainer) {
+                secContainer.innerHTML = secList.length > 0
+                    ? secList.map(m => `<span class="px-2.5 py-1 rounded-lg bg-zinc-800 text-zinc-300 text-[11px] font-semibold">${m}</span>`).join('')
+                    : `<span class="text-[11px] text-zinc-500">Isolation ciblée</span>`;
+            }
 
             const log = appState.exerciseLogs[ex.id];
             document.getElementById('modal-ex-pr').textContent = log ? `${log.weight} kg × ${log.reps} reps` : 'Pas encore enregistré';
@@ -2165,6 +3193,10 @@
         function confirmSwapOrAdd(newExId) {
             if (!swapContext) return;
             const { mode, dayIdx, exIdx, action } = swapContext;
+            const exObj = getExerciseById(newExId);
+            const defSets = (exObj && exObj.defaultSets) ? exObj.defaultSets : 3;
+            const defReps = (exObj && exObj.defaultReps) ? exObj.defaultReps : '8-12';
+            const defRest = (exObj && exObj.defaultRest) ? exObj.defaultRest : 90;
 
             if (mode === 'program') {
                 if (action === 'swap') {
@@ -2173,26 +3205,31 @@
                 } else {
                     appState.program.days[dayIdx].exercises.push({
                         exerciseId: newExId,
-                        sets: 3,
-                        reps: '8-12',
+                        sets: defSets,
+                        reps: defReps,
                         defaultWeight: '',
-                        rest: 90
+                        rest: defRest
                     });
                     showToast('Exercice ajouté au programme', 'success');
                 }
                 renderProgram();
             } else if (mode === 'active' && appState.activeWorkout) {
                 const lastLog = appState.exerciseLogs[newExId];
+                const [minReps] = parseRepRange(defReps);
+                const setsArray = [];
+                for (let s = 0; s < defSets; s++) {
+                    setsArray.push({
+                        weight: lastLog ? lastLog.weight : '',
+                        reps: lastLog ? lastLog.reps : minReps,
+                        completed: false
+                    });
+                }
                 const newEntry = {
                     exerciseId: newExId,
-                    targetReps: '8-12',
-                    restSeconds: 90,
+                    targetReps: defReps,
+                    restSeconds: defRest,
                     overloadSuggestion: null,
-                    sets: [
-                        { weight: lastLog ? lastLog.weight : '', reps: 10, completed: false },
-                        { weight: lastLog ? lastLog.weight : '', reps: 10, completed: false },
-                        { weight: lastLog ? lastLog.weight : '', reps: 10, completed: false }
-                    ]
+                    sets: setsArray
                 };
                 if (action === 'swap') {
                     appState.activeWorkout.exercises[exIdx] = newEntry;
